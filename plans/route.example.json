@@ -1,0 +1,12 @@
+{
+  "layout": [
+    { "designator": "U2", "x": 2000, "y": 1000, "rotation": 0 }
+  ],
+  "width": 10,
+  "offset": 60,
+  "pitch": 30,
+  "topLayer": 1,
+  "bottomLayer": 2,
+  "viaHole": 12,
+  "viaDiameter": 24
+}

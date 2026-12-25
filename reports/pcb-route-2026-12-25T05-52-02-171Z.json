@@ -1,0 +1,26 @@
+{
+  "layout": [
+    {
+      "designator": "U2",
+      "x": 2000,
+      "y": 999.9999999999999
+    }
+  ],
+  "padCount": 16,
+  "nets": [
+    "1OUT",
+    "1IN-",
+    "1IN+",
+    "GND",
+    "VCC",
+    "2OUT",
+    "2IN-",
+    "2IN+"
+  ],
+  "plannedTracks": 24,
+  "plannedVias": 16,
+  "skipped": [],
+  "crossings": [],
+  "dryRun": true,
+  "ok": true
+}

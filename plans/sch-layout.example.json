@@ -1,0 +1,26 @@
+{
+  "schematicName": "Schematic1",
+  "pageName": "P1",
+  "save": true,
+  "grid": 10,
+  "stub": 40,
+  "powerOffset": 60,
+  "componentClearance": 40,
+  "labelClearance": 20,
+  "drawingArea": {
+    "minX": 60,
+    "minY": 240,
+    "maxX": 1110,
+    "maxY": 760
+  },
+  "titleBlock": {
+    "minX": 450,
+    "minY": 0,
+    "maxX": 1170,
+    "maxY": 200
+  },
+  "moves": [
+    { "designator": "U1", "x": 300, "y": 500 },
+    { "designator": "U2", "x": 700, "y": 500 }
+  ]
+}

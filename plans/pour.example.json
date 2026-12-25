@@ -1,0 +1,6 @@
+{
+  "net": "GND",
+  "layers": [1, 2],
+  "lineWidth": 10,
+  "rect": { "x": 100, "y": 2900, "width": 3800, "height": 2800 }
+}

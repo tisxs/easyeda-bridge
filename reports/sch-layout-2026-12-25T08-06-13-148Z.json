@@ -1,0 +1,62 @@
+{
+  "layout": {
+    "dryRun": false,
+    "moves": [],
+    "removed": [],
+    "connected": [],
+    "failed": [],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "counts": {
+        "components": 2,
+        "wires": 16,
+        "labels": 16
+      }
+    },
+    "preflight": [],
+    "planned": [],
+    "ok": true
+  },
+  "drc": {
+    "passed": false,
+    "counts": {
+      "fatalError": 1,
+      "error": 1,
+      "warn": 0
+    },
+    "violations": [
+      {
+        "type": "error",
+        "rule": "MISSDEVICE",
+        "net": null,
+        "message": null,
+        "primitives": [
+          {
+            "name": "U2",
+            "designator": null,
+            "sheet": "433b1e749aa6a753",
+            "id": "ebaadb28e8f3500b"
+          }
+        ]
+      },
+      {
+        "type": "fatalError",
+        "rule": "MISSFOOTPRINT",
+        "net": null,
+        "message": null,
+        "primitives": [
+          {
+            "name": "U2",
+            "designator": null,
+            "sheet": "433b1e749aa6a753",
+            "id": "ebaadb28e8f3500b"
+          }
+        ]
+      }
+    ]
+  },
+  "screenshot": "C:\\Users\\osr\\Desktop\\easyeda-bridge\\screenshots\\P1.png",
+  "ok": false
+}

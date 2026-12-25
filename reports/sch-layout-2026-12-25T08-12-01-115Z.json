@@ -1,0 +1,24 @@
+{
+  "layout": {
+    "dryRun": false,
+    "moves": [],
+    "removed": [],
+    "connected": [],
+    "failed": [],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "counts": {
+        "components": 2,
+        "wires": 16,
+        "labels": 16
+      }
+    },
+    "preflight": [],
+    "planned": [],
+    "ok": true
+  },
+  "screenshot": "C:\\Users\\osr\\Desktop\\easyeda-bridge\\screenshots\\P1.png",
+  "ok": true
+}

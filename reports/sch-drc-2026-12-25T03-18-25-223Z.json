@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "counts": {
+    "fatalError": 0,
+    "error": 0,
+    "warn": 2
+  },
+  "violations": [
+    {
+      "type": "warn",
+      "rule": "SHOWFLOATING",
+      "net": null,
+      "message": null,
+      "primitives": [
+        {
+          "name": "$1N1",
+          "designator": null,
+          "sheet": "433b1e749aa6a753",
+          "id": "c8f7fdd54323df43"
+        },
+        {
+          "name": "$1N2",
+          "designator": null,
+          "sheet": "433b1e749aa6a753",
+          "id": "73b2dd6340c71c36"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "CHECKFLOATPIN",
+      "net": null,
+      "message": null,
+      "primitives": [
+        {
+          "name": "1",
+          "designator": "U1",
+          "sheet": "433b1e749aa6a753",
+          "id": "5fb9a01122665c3e-e4"
+        },
+        {
+          "name": "2",
+          "designator": "U1",
+          "sheet": "433b1e749aa6a753",
+          "id": "5fb9a01122665c3e-e8"
+        },
+        {
+          "name": "3",
+          "designator": "U1",
+          "sheet": "433b1e749aa6a753",
+          "id": "5fb9a01122665c3e-e12"
+        },
+        {
+          "name": "4",
+          "designator": "U1",
+          "sheet": "433b1e749aa6a753",
+          "id": "5fb9a01122665c3e-e16"
+        },
+        {
+          "name": "5",
+          "designator": "U1",
+          "sheet": "433b1e749aa6a753",
+          "id": "5fb9a01122665c3e-e20"
+        },
+        {
+          "name": "6",
+          "designator": "U1",
+          "sheet": "433b1e749aa6a753",
+          "id": "5fb9a01122665c3e-e24"
+        },
+        {
+          "name": "7",
+          "designator": "U1",
+          "sheet": "433b1e749aa6a753",
+          "id": "5fb9a01122665c3e-e28"
+        },
+        {
+          "name": "8",
+          "designator": "U1",
+          "sheet": "433b1e749aa6a753",
+          "id": "5fb9a01122665c3e-e32"
+        }
+      ]
+    }
+  ]
+}

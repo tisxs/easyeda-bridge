@@ -1,0 +1,47 @@
+{
+  "schematicName": null,
+  "pageName": "Sheet1",
+  "save": true,
+  "components": [
+    {
+      "deviceName": "LM358",
+      "libraryUuid": null,
+      "subPartName": null,
+      "designator": "U1",
+      "pageName": "Sheet1",
+      "x": 100,
+      "y": 100,
+      "rotation": 0
+    }
+  ],
+  "netFlags": [
+    {
+      "net": "VCC",
+      "type": "Power",
+      "pageName": "Sheet1",
+      "x": 100,
+      "y": 80,
+      "rotation": 0
+    },
+    {
+      "net": "GND",
+      "type": "Ground",
+      "pageName": "Sheet1",
+      "x": 100,
+      "y": 120,
+      "rotation": 0
+    }
+  ],
+  "wires": [
+    {
+      "net": "VCC",
+      "pageName": "Sheet1",
+      "points": [[100, 90], [100, 80]]
+    },
+    {
+      "net": "VCC",
+      "pageName": "Sheet1",
+      "points": [[100, 90], [120, 90], [120, 100]]
+    }
+  ]
+}

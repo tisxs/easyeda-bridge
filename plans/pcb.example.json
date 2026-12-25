@@ -1,0 +1,7 @@
+{
+  "importChanges": true,
+  "pcb": [
+    { "designator": "U1", "x": 1000, "y": 1000, "rotation": 0 },
+    { "designator": "U2", "x": 2400, "y": 1000, "rotation": 0 }
+  ]
+}

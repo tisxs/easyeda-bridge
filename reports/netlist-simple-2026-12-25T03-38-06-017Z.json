@@ -1,0 +1,118 @@
+{
+  "parts": [
+    {
+      "uid": "gge1",
+      "ref": "U1",
+      "name": "LM358",
+      "footprint": "SOP-8_L5.0-W4.0-P1.27-LS6.0-BL",
+      "pins": {
+        "1": {
+          "name": "1OUT",
+          "net": "1OUT"
+        },
+        "2": {
+          "name": "1IN-",
+          "net": "1IN-"
+        },
+        "3": {
+          "name": "1IN+",
+          "net": "1IN+"
+        },
+        "4": {
+          "name": "GND",
+          "net": "GND"
+        },
+        "5": {
+          "name": "2IN+",
+          "net": "2IN+"
+        },
+        "6": {
+          "name": "2IN-",
+          "net": "2IN-"
+        },
+        "7": {
+          "name": "2OUT",
+          "net": "2OUT"
+        },
+        "8": {
+          "name": "VCC",
+          "net": "VCC"
+        }
+      }
+    },
+    {
+      "uid": "gge2",
+      "ref": "U2",
+      "name": "LM358",
+      "footprint": "SOP-8_L5.0-W4.0-P1.27-LS6.0-BL",
+      "pins": {
+        "1": {
+          "name": "1OUT",
+          "net": "1OUT"
+        },
+        "2": {
+          "name": "1IN-",
+          "net": "1IN-"
+        },
+        "3": {
+          "name": "1IN+",
+          "net": "1IN+"
+        },
+        "4": {
+          "name": "GND",
+          "net": "GND"
+        },
+        "5": {
+          "name": "2IN+",
+          "net": "2IN+"
+        },
+        "6": {
+          "name": "2IN-",
+          "net": "2IN-"
+        },
+        "7": {
+          "name": "2OUT",
+          "net": "2OUT"
+        },
+        "8": {
+          "name": "VCC",
+          "net": "VCC"
+        }
+      }
+    }
+  ],
+  "nets": {
+    "1OUT": [
+      "U1.1",
+      "U2.1"
+    ],
+    "1IN-": [
+      "U1.2",
+      "U2.2"
+    ],
+    "1IN+": [
+      "U1.3",
+      "U2.3"
+    ],
+    "GND": [
+      "U1.4",
+      "U2.4"
+    ],
+    "2IN+": [
+      "U1.5",
+      "U2.5"
+    ],
+    "2IN-": [
+      "U1.6",
+      "U2.6"
+    ],
+    "2OUT": [
+      "U1.7",
+      "U2.7"
+    ],
+    "VCC": [
+      "U1.8",
+      "U2.8"
+    ]
+  }
+}

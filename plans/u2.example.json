@@ -1,0 +1,11 @@
+{
+  "components": [
+    {
+      "deviceName": "LM358",
+      "designator": "U2",
+      "x": 300,
+      "y": 100,
+      "rotation": 0
+    }
+  ]
+}

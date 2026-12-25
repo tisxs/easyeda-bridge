@@ -1,0 +1,954 @@
+{
+  "layout": {
+    "dryRun": false,
+    "moves": [
+      {
+        "designator": "U1",
+        "x": 300,
+        "y": 500
+      },
+      {
+        "designator": "U2",
+        "x": 700,
+        "y": 500
+      }
+    ],
+    "removed": [
+      {
+        "kind": "netLabel",
+        "id": "87151fa4d4df0e8b",
+        "net": "1OUT"
+      },
+      {
+        "kind": "netLabel",
+        "id": "6747ed370d6d5630",
+        "net": "1IN-"
+      },
+      {
+        "kind": "netLabel",
+        "id": "30b837bff985f256",
+        "net": "1IN+"
+      },
+      {
+        "kind": "netLabel",
+        "id": "e6ebdc3c1de03111",
+        "net": "GND"
+      },
+      {
+        "kind": "netLabel",
+        "id": "5f3aefccbe8767f1",
+        "net": "2IN+"
+      },
+      {
+        "kind": "netLabel",
+        "id": "0aad2cbcff494b25",
+        "net": "2IN-"
+      },
+      {
+        "kind": "netLabel",
+        "id": "11afa4779d139223",
+        "net": "2OUT"
+      },
+      {
+        "kind": "netLabel",
+        "id": "cb70a83aed955982",
+        "net": "VCC"
+      },
+      {
+        "kind": "netLabel",
+        "id": "22c6e1fa6c67c124",
+        "net": "1OUT"
+      },
+      {
+        "kind": "netLabel",
+        "id": "b7da7ebf6d984aa0",
+        "net": "1IN-"
+      },
+      {
+        "kind": "netLabel",
+        "id": "f8049bbd4571796b",
+        "net": "1IN+"
+      },
+      {
+        "kind": "netLabel",
+        "id": "128f076c49a3bcba",
+        "net": "GND"
+      },
+      {
+        "kind": "netLabel",
+        "id": "23c18edcb5f7dcee",
+        "net": "2IN+"
+      },
+      {
+        "kind": "netLabel",
+        "id": "3535b948497b60c8",
+        "net": "2IN-"
+      },
+      {
+        "kind": "netLabel",
+        "id": "45b6e5eaf38cbfce",
+        "net": "2OUT"
+      },
+      {
+        "kind": "netLabel",
+        "id": "19a1f639ad8d64d2",
+        "net": "VCC"
+      },
+      {
+        "kind": "wire",
+        "id": "8e051e284446ac2e",
+        "net": "1OUT"
+      },
+      {
+        "kind": "wire",
+        "id": "a29350a1de27e42e",
+        "net": "1IN-"
+      },
+      {
+        "kind": "wire",
+        "id": "c8a2acd8269c193a",
+        "net": "1IN+"
+      },
+      {
+        "kind": "wire",
+        "id": "e89fefe870809546",
+        "net": "GND"
+      },
+      {
+        "kind": "wire",
+        "id": "b1a1a4806cebed4a",
+        "net": "2IN+"
+      },
+      {
+        "kind": "wire",
+        "id": "1fe4424681e98ace",
+        "net": "2IN-"
+      },
+      {
+        "kind": "wire",
+        "id": "59058266f41f2852",
+        "net": "2OUT"
+      },
+      {
+        "kind": "wire",
+        "id": "059daac0481d7e4f",
+        "net": "VCC"
+      },
+      {
+        "kind": "wire",
+        "id": "55123ccd54011781",
+        "net": "1OUT"
+      },
+      {
+        "kind": "wire",
+        "id": "cc87e6affbd62cbc",
+        "net": "1IN-"
+      },
+      {
+        "kind": "wire",
+        "id": "0eca2aba68a0a70a",
+        "net": "1IN+"
+      },
+      {
+        "kind": "wire",
+        "id": "0a61bccde4e031e9",
+        "net": "GND"
+      },
+      {
+        "kind": "wire",
+        "id": "a600e69687c6724c",
+        "net": "2IN+"
+      },
+      {
+        "kind": "wire",
+        "id": "7569ecb00e69072b",
+        "net": "2IN-"
+      },
+      {
+        "kind": "wire",
+        "id": "bebbb473b46a9826",
+        "net": "2OUT"
+      },
+      {
+        "kind": "wire",
+        "id": "242fdb9e44f4821b",
+        "net": "VCC"
+      }
+    ],
+    "connected": [
+      {
+        "ref": "U1",
+        "pin": "1",
+        "net": "1OUT",
+        "line": [
+          [
+            255,
+            515
+          ],
+          [
+            215,
+            515
+          ]
+        ],
+        "label": {
+          "x": 215,
+          "y": 515,
+          "rotation": 0
+        },
+        "wireId": "c8dd97dd5a4b6044",
+        "labelId": "2d9183c62139ff0f"
+      },
+      {
+        "ref": "U1",
+        "pin": "2",
+        "net": "1IN-",
+        "line": [
+          [
+            255,
+            505
+          ],
+          [
+            215,
+            505
+          ]
+        ],
+        "label": {
+          "x": 215,
+          "y": 505,
+          "rotation": 0
+        },
+        "wireId": "51b1fef69fa6f05c",
+        "labelId": "b4fdb3c0bbb1576d"
+      },
+      {
+        "ref": "U1",
+        "pin": "3",
+        "net": "1IN+",
+        "line": [
+          [
+            255,
+            495
+          ],
+          [
+            215,
+            495
+          ]
+        ],
+        "label": {
+          "x": 215,
+          "y": 495,
+          "rotation": 0
+        },
+        "wireId": "a5a1756d70190646",
+        "labelId": "bc6e9f452330e5e5"
+      },
+      {
+        "ref": "U1",
+        "pin": "4",
+        "net": "GND",
+        "line": [
+          [
+            255,
+            485
+          ],
+          [
+            215,
+            485
+          ],
+          [
+            215,
+            415
+          ],
+          [
+            385,
+            415
+          ]
+        ],
+        "label": {
+          "x": 385,
+          "y": 415,
+          "rotation": 0
+        },
+        "wireId": "9f63d46ad29db700",
+        "labelId": "0c937e0e239e278e"
+      },
+      {
+        "ref": "U1",
+        "pin": "5",
+        "net": "2IN+",
+        "line": [
+          [
+            345,
+            485
+          ],
+          [
+            385,
+            485
+          ]
+        ],
+        "label": {
+          "x": 385,
+          "y": 485,
+          "rotation": 0
+        },
+        "wireId": "de95ac2a207b0a48",
+        "labelId": "e1a5b440db56815f"
+      },
+      {
+        "ref": "U1",
+        "pin": "6",
+        "net": "2IN-",
+        "line": [
+          [
+            345,
+            495
+          ],
+          [
+            385,
+            495
+          ]
+        ],
+        "label": {
+          "x": 385,
+          "y": 495,
+          "rotation": 0
+        },
+        "wireId": "fb0962151c57569d",
+        "labelId": "0fab5683e921cfbb"
+      },
+      {
+        "ref": "U1",
+        "pin": "7",
+        "net": "2OUT",
+        "line": [
+          [
+            345,
+            505
+          ],
+          [
+            385,
+            505
+          ]
+        ],
+        "label": {
+          "x": 385,
+          "y": 505,
+          "rotation": 0
+        },
+        "wireId": "53e2ed55acb2a059",
+        "labelId": "049ab4a89af463d1"
+      },
+      {
+        "ref": "U1",
+        "pin": "8",
+        "net": "VCC",
+        "line": [
+          [
+            345,
+            515
+          ],
+          [
+            385,
+            515
+          ],
+          [
+            385,
+            585
+          ]
+        ],
+        "label": {
+          "x": 385,
+          "y": 585,
+          "rotation": 0
+        },
+        "wireId": "a58d2e8ba882feba",
+        "labelId": "9f08471f7c361b94"
+      },
+      {
+        "ref": "U2",
+        "pin": "1",
+        "net": "1OUT",
+        "line": [
+          [
+            655,
+            515
+          ],
+          [
+            615,
+            515
+          ]
+        ],
+        "label": {
+          "x": 615,
+          "y": 515,
+          "rotation": 0
+        },
+        "wireId": "f6dc7c682a52c26b",
+        "labelId": "0c2649f359158dae"
+      },
+      {
+        "ref": "U2",
+        "pin": "2",
+        "net": "1IN-",
+        "line": [
+          [
+            655,
+            505
+          ],
+          [
+            615,
+            505
+          ]
+        ],
+        "label": {
+          "x": 615,
+          "y": 505,
+          "rotation": 0
+        },
+        "wireId": "45180cb621c8468d",
+        "labelId": "08df33ffecdf91b0"
+      },
+      {
+        "ref": "U2",
+        "pin": "3",
+        "net": "1IN+",
+        "line": [
+          [
+            655,
+            495
+          ],
+          [
+            615,
+            495
+          ]
+        ],
+        "label": {
+          "x": 615,
+          "y": 495,
+          "rotation": 0
+        },
+        "wireId": "5fe5c99415d757ce",
+        "labelId": "847341e2dde53aa0"
+      },
+      {
+        "ref": "U2",
+        "pin": "4",
+        "net": "GND",
+        "line": [
+          [
+            655,
+            485
+          ],
+          [
+            615,
+            485
+          ],
+          [
+            615,
+            415
+          ],
+          [
+            785,
+            415
+          ]
+        ],
+        "label": {
+          "x": 785,
+          "y": 415,
+          "rotation": 0
+        },
+        "wireId": "df48e24728f4b7a0",
+        "labelId": "d17606c1e4b50a69"
+      },
+      {
+        "ref": "U2",
+        "pin": "5",
+        "net": "2IN+",
+        "line": [
+          [
+            745,
+            485
+          ],
+          [
+            785,
+            485
+          ]
+        ],
+        "label": {
+          "x": 785,
+          "y": 485,
+          "rotation": 0
+        },
+        "wireId": "018b75703b970599",
+        "labelId": "3999ef9f12946c39"
+      },
+      {
+        "ref": "U2",
+        "pin": "6",
+        "net": "2IN-",
+        "line": [
+          [
+            745,
+            495
+          ],
+          [
+            785,
+            495
+          ]
+        ],
+        "label": {
+          "x": 785,
+          "y": 495,
+          "rotation": 0
+        },
+        "wireId": "0c44cfafd25bcceb",
+        "labelId": "b5cd2d3cbc0ed891"
+      },
+      {
+        "ref": "U2",
+        "pin": "7",
+        "net": "2OUT",
+        "line": [
+          [
+            745,
+            505
+          ],
+          [
+            785,
+            505
+          ]
+        ],
+        "label": {
+          "x": 785,
+          "y": 505,
+          "rotation": 0
+        },
+        "wireId": "3b38ca2d0847b4e3",
+        "labelId": "ff87181b7c60363c"
+      },
+      {
+        "ref": "U2",
+        "pin": "8",
+        "net": "VCC",
+        "line": [
+          [
+            745,
+            515
+          ],
+          [
+            785,
+            515
+          ],
+          [
+            785,
+            585
+          ]
+        ],
+        "label": {
+          "x": 785,
+          "y": 585,
+          "rotation": 0
+        },
+        "wireId": "8e17aafb2f2a66a9",
+        "labelId": "962271fbdcb568f6"
+      }
+    ],
+    "failed": [],
+    "validation": {
+      "ok": false,
+      "errors": [
+        {
+          "type": "ZERO_LENGTH_WIRE",
+          "id": "9f63d46ad29db700",
+          "net": "GND",
+          "segment": 1
+        },
+        {
+          "type": "ZERO_LENGTH_WIRE",
+          "id": "9f63d46ad29db700",
+          "net": "GND",
+          "segment": 3
+        },
+        {
+          "type": "ZERO_LENGTH_WIRE",
+          "id": "a58d2e8ba882feba",
+          "net": "VCC",
+          "segment": 1
+        },
+        {
+          "type": "ZERO_LENGTH_WIRE",
+          "id": "df48e24728f4b7a0",
+          "net": "GND",
+          "segment": 1
+        },
+        {
+          "type": "ZERO_LENGTH_WIRE",
+          "id": "df48e24728f4b7a0",
+          "net": "GND",
+          "segment": 3
+        },
+        {
+          "type": "ZERO_LENGTH_WIRE",
+          "id": "8e17aafb2f2a66a9",
+          "net": "VCC",
+          "segment": 1
+        }
+      ],
+      "warnings": [],
+      "counts": {
+        "components": 2,
+        "wires": 16,
+        "labels": 16
+      }
+    },
+    "preflight": [],
+    "planned": [
+      {
+        "ref": "U1",
+        "pin": "1",
+        "net": "1OUT",
+        "line": [
+          [
+            255,
+            515
+          ],
+          [
+            215,
+            515
+          ]
+        ],
+        "label": {
+          "x": 215,
+          "y": 515,
+          "rotation": 0
+        }
+      },
+      {
+        "ref": "U1",
+        "pin": "2",
+        "net": "1IN-",
+        "line": [
+          [
+            255,
+            505
+          ],
+          [
+            215,
+            505
+          ]
+        ],
+        "label": {
+          "x": 215,
+          "y": 505,
+          "rotation": 0
+        }
+      },
+      {
+        "ref": "U1",
+        "pin": "3",
+        "net": "1IN+",
+        "line": [
+          [
+            255,
+            495
+          ],
+          [
+            215,
+            495
+          ]
+        ],
+        "label": {
+          "x": 215,
+          "y": 495,
+          "rotation": 0
+        }
+      },
+      {
+        "ref": "U1",
+        "pin": "4",
+        "net": "GND",
+        "line": [
+          [
+            255,
+            485
+          ],
+          [
+            215,
+            485
+          ],
+          [
+            215,
+            415
+          ],
+          [
+            385,
+            415
+          ]
+        ],
+        "label": {
+          "x": 385,
+          "y": 415,
+          "rotation": 0
+        }
+      },
+      {
+        "ref": "U1",
+        "pin": "5",
+        "net": "2IN+",
+        "line": [
+          [
+            345,
+            485
+          ],
+          [
+            385,
+            485
+          ]
+        ],
+        "label": {
+          "x": 385,
+          "y": 485,
+          "rotation": 0
+        }
+      },
+      {
+        "ref": "U1",
+        "pin": "6",
+        "net": "2IN-",
+        "line": [
+          [
+            345,
+            495
+          ],
+          [
+            385,
+            495
+          ]
+        ],
+        "label": {
+          "x": 385,
+          "y": 495,
+          "rotation": 0
+        }
+      },
+      {
+        "ref": "U1",
+        "pin": "7",
+        "net": "2OUT",
+        "line": [
+          [
+            345,
+            505
+          ],
+          [
+            385,
+            505
+          ]
+        ],
+        "label": {
+          "x": 385,
+          "y": 505,
+          "rotation": 0
+        }
+      },
+      {
+        "ref": "U1",
+        "pin": "8",
+        "net": "VCC",
+        "line": [
+          [
+            345,
+            515
+          ],
+          [
+            385,
+            515
+          ],
+          [
+            385,
+            585
+          ]
+        ],
+        "label": {
+          "x": 385,
+          "y": 585,
+          "rotation": 0
+        }
+      },
+      {
+        "ref": "U2",
+        "pin": "1",
+        "net": "1OUT",
+        "line": [
+          [
+            655,
+            515
+          ],
+          [
+            615,
+            515
+          ]
+        ],
+        "label": {
+          "x": 615,
+          "y": 515,
+          "rotation": 0
+        }
+      },
+      {
+        "ref": "U2",
+        "pin": "2",
+        "net": "1IN-",
+        "line": [
+          [
+            655,
+            505
+          ],
+          [
+            615,
+            505
+          ]
+        ],
+        "label": {
+          "x": 615,
+          "y": 505,
+          "rotation": 0
+        }
+      },
+      {
+        "ref": "U2",
+        "pin": "3",
+        "net": "1IN+",
+        "line": [
+          [
+            655,
+            495
+          ],
+          [
+            615,
+            495
+          ]
+        ],
+        "label": {
+          "x": 615,
+          "y": 495,
+          "rotation": 0
+        }
+      },
+      {
+        "ref": "U2",
+        "pin": "4",
+        "net": "GND",
+        "line": [
+          [
+            655,
+            485
+          ],
+          [
+            615,
+            485
+          ],
+          [
+            615,
+            415
+          ],
+          [
+            785,
+            415
+          ]
+        ],
+        "label": {
+          "x": 785,
+          "y": 415,
+          "rotation": 0
+        }
+      },
+      {
+        "ref": "U2",
+        "pin": "5",
+        "net": "2IN+",
+        "line": [
+          [
+            745,
+            485
+          ],
+          [
+            785,
+            485
+          ]
+        ],
+        "label": {
+          "x": 785,
+          "y": 485,
+          "rotation": 0
+        }
+      },
+      {
+        "ref": "U2",
+        "pin": "6",
+        "net": "2IN-",
+        "line": [
+          [
+            745,
+            495
+          ],
+          [
+            785,
+            495
+          ]
+        ],
+        "label": {
+          "x": 785,
+          "y": 495,
+          "rotation": 0
+        }
+      },
+      {
+        "ref": "U2",
+        "pin": "7",
+        "net": "2OUT",
+        "line": [
+          [
+            745,
+            505
+          ],
+          [
+            785,
+            505
+          ]
+        ],
+        "label": {
+          "x": 785,
+          "y": 505,
+          "rotation": 0
+        }
+      },
+      {
+        "ref": "U2",
+        "pin": "8",
+        "net": "VCC",
+        "line": [
+          [
+            745,
+            515
+          ],
+          [
+            785,
+            515
+          ],
+          [
+            785,
+            585
+          ]
+        ],
+        "label": {
+          "x": 785,
+          "y": 585,
+          "rotation": 0
+        }
+      }
+    ],
+    "ok": false
+  },
+  "ok": false
+}

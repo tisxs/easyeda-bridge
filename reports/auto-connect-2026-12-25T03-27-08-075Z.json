@@ -1,0 +1,274 @@
+{
+  "connect": {
+    "ok": true,
+    "designator": "U1",
+    "removed": [
+      {
+        "kind": "netFlag",
+        "id": "ecaffa6232e4e5e0",
+        "name": "VCC"
+      },
+      {
+        "kind": "netFlag",
+        "id": "4437cc99db34ed07",
+        "name": "GND"
+      },
+      {
+        "kind": "wire",
+        "id": "c8f7fdd54323df43"
+      },
+      {
+        "kind": "wire",
+        "id": "73b2dd6340c71c36"
+      }
+    ],
+    "connected": [
+      {
+        "pin": "1",
+        "name": "1OUT",
+        "net": "1OUT",
+        "from": [
+          55,
+          115
+        ],
+        "to": [
+          35,
+          115
+        ],
+        "wireId": "8e051e284446ac2e",
+        "labelId": "87151fa4d4df0e8b"
+      },
+      {
+        "pin": "2",
+        "name": "1IN-",
+        "net": "1IN-",
+        "from": [
+          55,
+          105
+        ],
+        "to": [
+          35,
+          105
+        ],
+        "wireId": "a29350a1de27e42e",
+        "labelId": "6747ed370d6d5630"
+      },
+      {
+        "pin": "3",
+        "name": "1IN+",
+        "net": "1IN+",
+        "from": [
+          55,
+          95
+        ],
+        "to": [
+          35,
+          95
+        ],
+        "wireId": "c8a2acd8269c193a",
+        "labelId": "30b837bff985f256"
+      },
+      {
+        "pin": "4",
+        "name": "GND",
+        "net": "GND",
+        "from": [
+          55,
+          85
+        ],
+        "to": [
+          35,
+          85
+        ],
+        "wireId": "e89fefe870809546",
+        "labelId": "e6ebdc3c1de03111"
+      },
+      {
+        "pin": "5",
+        "name": "2IN+",
+        "net": "2IN+",
+        "from": [
+          145,
+          85
+        ],
+        "to": [
+          165,
+          85
+        ],
+        "wireId": "b1a1a4806cebed4a",
+        "labelId": "5f3aefccbe8767f1"
+      },
+      {
+        "pin": "6",
+        "name": "2IN-",
+        "net": "2IN-",
+        "from": [
+          145,
+          95
+        ],
+        "to": [
+          165,
+          95
+        ],
+        "wireId": "1fe4424681e98ace",
+        "labelId": "0aad2cbcff494b25"
+      },
+      {
+        "pin": "7",
+        "name": "2OUT",
+        "net": "2OUT",
+        "from": [
+          145,
+          105
+        ],
+        "to": [
+          165,
+          105
+        ],
+        "wireId": "59058266f41f2852",
+        "labelId": "11afa4779d139223"
+      },
+      {
+        "pin": "8",
+        "name": "VCC",
+        "net": "VCC",
+        "from": [
+          145,
+          115
+        ],
+        "to": [
+          165,
+          115
+        ],
+        "wireId": "059daac0481d7e4f",
+        "labelId": "cb70a83aed955982"
+      }
+    ],
+    "failed": [],
+    "primitiveId": "5fb9a01122665c3e"
+  },
+  "drc": {
+    "passed": true,
+    "counts": {
+      "fatalError": 0,
+      "error": 0,
+      "warn": 8
+    },
+    "violations": [
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "net": null,
+        "message": null,
+        "primitives": [
+          {
+            "name": "$1N5",
+            "designator": null,
+            "sheet": "433b1e749aa6a753",
+            "id": "c8a2acd8269c193a"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "net": null,
+        "message": null,
+        "primitives": [
+          {
+            "name": "$1N4",
+            "designator": null,
+            "sheet": "433b1e749aa6a753",
+            "id": "a29350a1de27e42e"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "net": null,
+        "message": null,
+        "primitives": [
+          {
+            "name": "$1N3",
+            "designator": null,
+            "sheet": "433b1e749aa6a753",
+            "id": "8e051e284446ac2e"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "net": null,
+        "message": null,
+        "primitives": [
+          {
+            "name": "$1N7",
+            "designator": null,
+            "sheet": "433b1e749aa6a753",
+            "id": "b1a1a4806cebed4a"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "net": null,
+        "message": null,
+        "primitives": [
+          {
+            "name": "$1N8",
+            "designator": null,
+            "sheet": "433b1e749aa6a753",
+            "id": "1fe4424681e98ace"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "net": null,
+        "message": null,
+        "primitives": [
+          {
+            "name": "$1N9",
+            "designator": null,
+            "sheet": "433b1e749aa6a753",
+            "id": "59058266f41f2852"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "net": null,
+        "message": null,
+        "primitives": [
+          {
+            "name": "$1N6",
+            "designator": null,
+            "sheet": "433b1e749aa6a753",
+            "id": "e89fefe870809546"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "net": null,
+        "message": null,
+        "primitives": [
+          {
+            "name": "$1N10",
+            "designator": null,
+            "sheet": "433b1e749aa6a753",
+            "id": "059daac0481d7e4f"
+          }
+        ]
+      }
+    ]
+  },
+  "screenshot": "C:\\Users\\osr\\Desktop\\easyeda-bridge\\screenshots\\P1.png",
+  "ok": true
+}

@@ -1,0 +1,59 @@
+{
+  "imported": false,
+  "componentCount": 2,
+  "found": [
+    "U1",
+    "U2"
+  ],
+  "padCount": 16,
+  "placed": [
+    {
+      "designator": "U1",
+      "id": "825a7e1055d4b278",
+      "wanted": {
+        "x": 1000,
+        "y": 1000,
+        "rotation": 0
+      },
+      "actual": {
+        "x": 1000,
+        "y": 1000,
+        "rotation": 0
+      },
+      "match": true
+    },
+    {
+      "designator": "U2",
+      "id": "6399afb7bdcc1095",
+      "wanted": {
+        "x": 2400,
+        "y": 1000,
+        "rotation": 0
+      },
+      "actual": {
+        "x": 2400,
+        "y": 999.9999999999999,
+        "rotation": 0
+      },
+      "match": true
+    }
+  ],
+  "failed": [],
+  "schematicStats": {
+    "parts": 2,
+    "pins": 16,
+    "nets": 8,
+    "singlePinNets": [],
+    "unnamedPins": []
+  },
+  "pcbStats": {
+    "parts": 2,
+    "pins": 16,
+    "nets": 8,
+    "singlePinNets": [],
+    "unnamedPins": []
+  },
+  "netlistProblems": [],
+  "screenshot": "C:\\Users\\osr\\Desktop\\easyeda-bridge\\screenshots\\pcb.png",
+  "ok": true
+}

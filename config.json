@@ -1,0 +1,5 @@
+{
+  "cliPath": "D:\\lceda-pro\\lceda-pro.exe",
+  "headless": true,
+  "defaultTimeoutMs": 300000
+}

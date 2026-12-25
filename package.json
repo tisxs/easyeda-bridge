@@ -1,0 +1,23 @@
+{
+  "name": "easyeda-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Task-level bridge between an Agent and EasyEDA Pro CLI",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tisxs/easyeda-bridge.git"
+  },
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "place": "node place.js",
+    "netflag": "node netflag.js",
+    "wire": "node wire.js",
+    "drc": "node drc.js",
+    "capture": "node capture.js",
+    "sch-layout": "node sch-layout.js",
+    "apply": "node apply-plan.js"
+  }
+}

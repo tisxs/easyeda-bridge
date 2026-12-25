@@ -1,0 +1,142 @@
+{
+  "connect": {
+    "ok": true,
+    "designator": "U2",
+    "removed": [],
+    "connected": [
+      {
+        "pin": "1",
+        "name": "1OUT",
+        "net": "1OUT",
+        "from": [
+          255,
+          115
+        ],
+        "to": [
+          235,
+          115
+        ],
+        "wireId": "55123ccd54011781",
+        "labelId": "22c6e1fa6c67c124"
+      },
+      {
+        "pin": "2",
+        "name": "1IN-",
+        "net": "1IN-",
+        "from": [
+          255,
+          105
+        ],
+        "to": [
+          235,
+          105
+        ],
+        "wireId": "cc87e6affbd62cbc",
+        "labelId": "b7da7ebf6d984aa0"
+      },
+      {
+        "pin": "3",
+        "name": "1IN+",
+        "net": "1IN+",
+        "from": [
+          255,
+          95
+        ],
+        "to": [
+          235,
+          95
+        ],
+        "wireId": "0eca2aba68a0a70a",
+        "labelId": "f8049bbd4571796b"
+      },
+      {
+        "pin": "4",
+        "name": "GND",
+        "net": "GND",
+        "from": [
+          255,
+          85
+        ],
+        "to": [
+          235,
+          85
+        ],
+        "wireId": "0a61bccde4e031e9",
+        "labelId": "128f076c49a3bcba"
+      },
+      {
+        "pin": "5",
+        "name": "2IN+",
+        "net": "2IN+",
+        "from": [
+          345,
+          85
+        ],
+        "to": [
+          365,
+          85
+        ],
+        "wireId": "a600e69687c6724c",
+        "labelId": "23c18edcb5f7dcee"
+      },
+      {
+        "pin": "6",
+        "name": "2IN-",
+        "net": "2IN-",
+        "from": [
+          345,
+          95
+        ],
+        "to": [
+          365,
+          95
+        ],
+        "wireId": "7569ecb00e69072b",
+        "labelId": "3535b948497b60c8"
+      },
+      {
+        "pin": "7",
+        "name": "2OUT",
+        "net": "2OUT",
+        "from": [
+          345,
+          105
+        ],
+        "to": [
+          365,
+          105
+        ],
+        "wireId": "bebbb473b46a9826",
+        "labelId": "45b6e5eaf38cbfce"
+      },
+      {
+        "pin": "8",
+        "name": "VCC",
+        "net": "VCC",
+        "from": [
+          345,
+          115
+        ],
+        "to": [
+          365,
+          115
+        ],
+        "wireId": "242fdb9e44f4821b",
+        "labelId": "19a1f639ad8d64d2"
+      }
+    ],
+    "failed": [],
+    "primitiveId": "ebaadb28e8f3500b"
+  },
+  "drc": {
+    "passed": true,
+    "counts": {
+      "fatalError": 0,
+      "error": 0,
+      "warn": 0
+    },
+    "violations": []
+  },
+  "screenshot": "C:\\Users\\osr\\Desktop\\easyeda-bridge\\screenshots\\P1.png",
+  "ok": true
+}

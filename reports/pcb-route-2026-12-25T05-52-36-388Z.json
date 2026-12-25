@@ -1,0 +1,35 @@
+{
+  "layout": [
+    {
+      "designator": "U2",
+      "x": 2000,
+      "y": 999.9999999999999
+    }
+  ],
+  "padCount": 16,
+  "nets": [
+    "1OUT",
+    "1IN-",
+    "1IN+",
+    "GND",
+    "VCC",
+    "2OUT",
+    "2IN-",
+    "2IN+"
+  ],
+  "plannedTracks": 24,
+  "plannedVias": 16,
+  "skipped": [],
+  "crossings": [],
+  "dryRun": false,
+  "written": {
+    "tracks": 24,
+    "vias": 16,
+    "failed": []
+  },
+  "drc": {
+    "groups": []
+  },
+  "screenshot": "C:\\Users\\osr\\Desktop\\easyeda-bridge\\screenshots\\pcb.png",
+  "ok": true
+}
