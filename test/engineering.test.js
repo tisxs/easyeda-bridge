@@ -24,12 +24,12 @@ test('schematic DRC rejects unknown/null results and severity, preserves warning
   assert.equal(normalizeDrc([{type:'warn'}]).passed,true);
   assert.equal(normalizeDrc([{type:'fatalError'}]).passed,false);
 });
-test('PCB DRC uses boolean gate and refuses nonempty grouped trees',async()=>{
+test('legacy PCB DRC results cannot certify completeness without checkDetailed',async()=>{
   const run=new AsyncFunction('eda',pcbDrcSnippet());
   for (const [groups,gate,expected] of [[[],true,true],[[],false,false],[[{children:[{message:'short'}]}],true,false],[null,true,false],[[],1,false]]) {
     const calls=[];
     const r=await run({pcb_Drc:{check:async(...a)=>{calls.push(a);return a[2]?groups:gate;}}});
-    assert.equal(r.passed,expected);assert.deepEqual(calls,[[true,false,true],[true,false,false]]);
+    assert.equal(r.passed,false);assert.match(r.error,/COMPLETENESS_UNVERIFIED/);assert.deepEqual(calls,[[true,false,true],[true,false,false]]);
   }
 });
 test('same-net crossing in both segment interiors cannot hide a right angle',()=>{
@@ -92,6 +92,7 @@ test('route read phase never moves or saves components, rejects unapplied placem
   let writes=0;
   const comp={getState_Designator:()=> 'U1',getState_X:()=>0,getState_Y:()=>0,getState_Rotation:()=>0,getState_PrimitiveId:()=> 'c'};
   const eda={dmt_Pcb:{getAllPcbsInfo:async()=>[{uuid:'p'}]},dmt_EditorControl:{openDocument:async()=> 'tab',activateDocument:async()=>true,waitForDocumentReady:async()=>true},
+    pcb_PrimitivePad:{getAll:async()=>[]},pcb_Drc:{getAllDifferentialPairs:async()=>[]},
     pcb_PrimitiveComponent:{getAll:async()=>[comp],getAllPinsByPrimitiveId:async()=>[],modify:async()=>{writes++;}},pcb_Document:{save:async()=>{writes++;}}};
   const run=new AsyncFunction('__CLI__','eda',routeWrite.readPadsSnippet());
   await run({args:{plan:{layout:[{designator:'U1',x:0,y:0}]}}},eda);
@@ -104,6 +105,8 @@ test('route preflight rejects existing copper before writes',async()=>{
 });
 test('save returning false is an operation failure even after successful creation',async()=>{
   const eda={pcb_PrimitiveLine:{getAll:async()=>[],create:async()=>({getState_PrimitiveId:()=> 'l'})},pcb_PrimitiveVia:{getAll:async()=>[]},pcb_PrimitivePour:{getAll:async()=>[]},pcb_Document:{save:async()=>false}};
+  eda.pcb_PrimitiveArc={getAll:async()=>[]};eda.pcb_PrimitivePolyline={getAll:async()=>[]};
+  eda.pcb_Drc={getAllDifferentialPairs:async()=>[]};
   const r=await new AsyncFunction('__CLI__','eda','setTimeout',routeWrite())({args:{plan:{tracks:[t()],vias:[]}}},eda,fn=>fn());
   assert.equal(r.ok,false);assert.match(r.saveError,/returned false/);
 });

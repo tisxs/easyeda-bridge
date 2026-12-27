@@ -68,9 +68,11 @@ function verifyProject(projectPath, options = {}) {
       `, { timeout });
       passes.push(result);
     } catch (e) { failure = e; }
-    // Close exactly the session created by this pass, including on failures.
-    try { requireOk(CLI.run(bin, ['session', 'close', '--session', opened.sessionId, '--destroy', 'true']), 'close'); }
-    catch (e) { if (!failure) failure = e; else failure.message += `; ${e.message}`; }
+    // An invoke timeout does not cancel editor code. Preserve that session.
+    if (!failure?.outcomeUnknown) {
+      try { CLI.closeSession(bin, opened.sessionId); }
+      catch (e) { if (!failure) failure = e; else failure.message += `; ${e.message}`; }
+    }
     if (failure) throw failure;
     const after = validateBlankProject(project);
     if (JSON.stringify(after.ids) !== JSON.stringify(initial.ids)) throw new Error('disk identities changed');

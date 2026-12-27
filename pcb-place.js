@@ -4,6 +4,7 @@ const path = require('path');
 const CLI = require('./lib/cli');
 const { artifactDir } = require('./lib/artifacts');
 const pcbSnippet = require('./lib/pcb');
+const {pcbFileForSession,verifyPcbPersisted} = require('./lib/pcb-persist');
 const { simplify, statsOf, compareNetlists } = require('./lib/netlist');
 const { runCapture, writeBase64, writeReport } = require('./lib/tasks');
 
@@ -19,6 +20,7 @@ try {
   const plan = JSON.parse(fs.readFileSync(path.resolve(args.plan), 'utf8'));
   if (args['skip-import']) plan.importChanges = false;
   const bin = CLI.findCli(args.cli);
+  const target = pcbFileForSession(bin, args.session);
 
   const result = CLI.invoke(bin, args.session, pcbSnippet(), {
     args: { plan },
@@ -39,11 +41,12 @@ try {
     pcbStats: statsOf(pcb),
     netlistProblems: compareNetlists(sch, pcb)
   };
+  report.persistence = plan.save === false ? {verified:false,error:'SAVE_DISABLED'} : verifyPcbPersisted(target, result.persistComponents.map(p=>({type:'COMPONENT',id:p.id,fields:{x:p.x,y:p.y,angle:p.rotation,layerId:p.layer}})));
   if (args.capture) {
     const shot = runCapture(bin, args.session, { doc: 'pcb', pageIndex: 0, timeout: 120000 });
     report.screenshot = writeBase64(artifactDir('screenshots'), shot.name || 'pcb', shot);
   }
-  report.ok = result.ok === true && !report.saveError && report.failed.length === 0 && report.netlistProblems.length === 0;
+  report.ok = result.ok === true && report.persistence.verified && !report.saveError && report.failed.length === 0 && report.netlistProblems.length === 0;
   const file = writeReport('pcb-place', report);
   CLI.print(
     OPERATION,

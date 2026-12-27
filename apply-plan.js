@@ -50,12 +50,8 @@ try {
       for (const failure of summary.failed) report.failures.push({ phase: phase.key, failure });
       if (summary.failed.length) break;
     }
-  });
-
-  // Verify in a fresh session: newly written source primitives reach the
-  // netlist / DRC engine asynchronously and are reliable after a reload.
-  if (!args['skip-drc'] || args.capture) {
-    CLI.withProject(args, (bin, session) => {
+    // Source barriers have completed; verify in the same owned session.
+    if (report.failures.length === 0 && (!args['skip-drc'] || args.capture)) {
       if (!args['skip-drc']) {
         report.drc = runDrc(bin, session, Number(args['drc-timeout']) || 180000);
       }
@@ -68,8 +64,10 @@ try {
           payload
         );
       }
-    });
-  }
+    }
+    report.ok = report.failures.length === 0 && (!report.drc || report.drc.passed);
+    return report;
+  });
 
   const drcFailed = report.drc && !report.drc.passed;
   const ok = report.failures.length === 0 && !drcFailed;

@@ -8,6 +8,8 @@ const { validateRouteStyle } = require('./lib/route-style');
 const { pcbDrcSnippet } = require('./lib/drc');
 const { checkPcbRules } = require('./lib/pcb-rules');
 const routeWrite = require('./lib/route-write');
+const {pcbFileForSession,verifyPcbPersisted,routeAssertions} = require('./lib/pcb-persist');
+const {connectivitySnippet} = require('./lib/connectivity');
 const { runCapture, writeBase64, writeReport } = require('./lib/tasks');
 
 const OPERATION = 'pcb_route';
@@ -54,13 +56,16 @@ try {
 
   if (!args['dry-run'] && crossings.length === 0 && styleErrors.length === 0 && rules.errors.length === 0 &&
       !geometry.skipped.length && !missingNets.length && geometry.tracks.length > 0) {
+    const target = pcbFileForSession(bin, args.session);
     const write = CLI.invoke(bin, args.session, routeWrite(), {
       args: { plan: Object.assign({}, plan, geometry) },
       timeout
     });
-    report.written = { tracks: write.tracks.length, vias: write.vias.length, failed: write.failed, saveError: write.saveError };
+    report.written = { ok: write.ok, tracks: write.tracks.length, vias: write.vias.length, failed: write.failed, saveError: write.saveError, readbackErrors: write.readbackErrors };
+    report.persistence = verifyPcbPersisted(target, routeAssertions(write.readback));
     const drc = CLI.invoke(bin, args.session, DRC_SNIPPET, { timeout: 180000 });
     report.drc = drc;
+    report.connectivity = CLI.invoke(bin, args.session, connectivitySnippet(), {timeout:120000});
   }
 
   if (args.capture) {
@@ -70,7 +75,7 @@ try {
 
   const failed = crossings.length > 0 || styleErrors.length > 0 || rules.errors.length > 0 || missingNets.length > 0 || geometry.skipped.length > 0 || geometry.tracks.length === 0 ||
     (report.drc && report.drc.passed !== true) ||
-    (report.written && (report.written.failed.length > 0 || report.written.saveError));
+    (report.written && report.written.ok !== true) || (report.persistence && !report.persistence.verified) || (report.connectivity && !report.connectivity.passed);
   report.ok = !failed;
   const file = writeReport('pcb-route', report);
   CLI.print(

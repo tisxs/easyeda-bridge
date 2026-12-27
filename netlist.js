@@ -5,12 +5,15 @@ const CLI = require('./lib/cli');
 const { artifactDir } = require('./lib/artifacts');
 const { simplify, statsOf, comparePair, compareExpected } = require('./lib/netlist');
 const { timestamp } = require('./lib/tasks');
+const { READY } = require('./lib/snippets');
 
 const OPERATION = 'netlist';
 
 const SNIPPET = `
-try { await eda.sch_Document.waitForAllDocsConsistent(); } catch (e) { /* fixed wait below */ }
-await new Promise((r) => setTimeout(r, 800));
+${READY}
+const pages = await pagesOf();
+for (const page of pages) await openActive(page.uuid);
+await requireSchematicConsistent();
 const f = await eda.sch_ManufactureData.getNetlistFile('netlist', 'EasyEDA');
 if (!f) throw new Error('getNetlistFile returned no file');
 return { name: f.name || 'netlist', size: f.size, text: await f.text() };
@@ -50,6 +53,7 @@ try {
   } else {
     for (const item of stats.unnamedPins) result.problems.push({ type: 'UNCONNECTED_PIN', member: item });
   }
+  if (!stats.pins) result.problems.push({type:'EMPTY_NETLIST'});
   result.ok = result.problems.length === 0;
 
   CLI.print(

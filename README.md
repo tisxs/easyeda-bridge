@@ -12,11 +12,25 @@ Agent 只提交 JSON 计划；会话开关、分批、超时、保存、DRC、�
 
 ## 当前工程与交接
 
-当前工作工程是桌面 `C:\Users\whlhz\Desktop\feiwon\feiwon.eprj3`。用户将在其他终端绘制电路；截至本次交接，工程仍为空白，仅有 A4 图框和空 PCB。
+实际设计工程是桌面 `C:\Users\whlhz\Desktop\feiwon\feiwon.eprj3`，用户在其他终端绘制。本轮仅审查桥接，未读取或修改该设计；此前空白工程记录不代表其当前状态。
 
 已确定方案：官方 **STLINK-V3MODS 模块底板**，SWD + SWO + 复位，USB-C 供电，目标板自行供电。官方引脚及封装资料尚未取得，离线模糊搜索未找到准确模块。详见 [SESSION_HANDOFF.md](SESSION_HANDOFF.md)，接手时重新读取实际工程和会话状态。
 
 仓库只保留桥接源码、示例计划、文档、运行必需的空白模板和回归测试。临时代码、报告、截图和测试工程默认写入桌面 `easyeda-bridge-artifacts/`；可用 `EASYEDA_BRIDGE_ARTIFACTS` 指定其他桌面目录。示例计划来自历史双器件演示，不能直接应用到 feiwon。
+
+## 官方 API 审查（2026-12-27）
+
+本机重新核实为 **4.1.140.8cc86230**。已阅读官方指南全部 13 页并核对相关参考及本机签名；差距、版本依据、实测/模拟测试和未覆盖项见 [API 审查报告](docs/api-audit-20261227.md)。本轮 **55/55 测试通过**，独立 OFFLINE 工程完成走线/过孔回读、磁盘核对、原理图 Source 保存、重开、短路反例、详细 DRC、飞线与 Gerber 导出。
+
+```powershell
+node inspect-bridge.js
+node inspect-bridge.js --session <会话ID> --pcb
+node export-pcb.js --session <会话ID> --kind gerber --out 'C:\Users\whlhz\Desktop\board-gerber.zip'
+# 网表 File 输出取决于当前工程；本轮独立焊盘夹具未取得有效文件，命令会报错
+node export-pcb.js --session <会话ID> --kind netlist --out 'C:\Users\whlhz\Desktop\board-netlist.json'
+```
+
+诊断区分方法存在、查询返回、不可用及失败；存在方法不等于已验证。导出拒绝覆盖，检查字节数和磁盘读回，`designValidated:false` 表示未替代设计/制造验收。实际差分对、规则、等长组可读取；官方极速引擎有成对布线参数，但本轮缺少叠层、接口时序和阻抗依据，没有执行或宣称差分设计合格。普通路由器继续拒绝差分网，且会检查工程里的实际差分定义。
 
 ## 学习中心规范与审查
 
@@ -37,7 +51,7 @@ node netlist.js --session <会话ID> --expect <连接意图.json>
 
 - Windows + Node.js >= 18（当前本机 v26.1.0）
 - JLCEDA Pro CLI（当前本机 `D:\Software_Tool\lceda-pro\lceda-pro.exe`，编辑器 4.1.140）
-- 官方 CLI 从 V4.1.70 起内置；现有脚本部分接口需要更新版本，本次离线创建及验收在 4.1.140 验证
+- 官方 CLI 从 V4.1.70 起内置；详细 PCB DRC/飞线要求 4.1.93+，Source 落盘 4.1.106+，原理图一致性 4.1.118+。完整桥接仅在 4.1.140 实测，缺失必要接口会拒绝操作
 - 路径写在 `config.json` 的 `cliPath`，也可用 `LCEDA_PRO_CLI` 或 `--cli` 覆盖
 
 自检（PowerShell 下必须接 `| Out-String`，否则看不到输出）：
@@ -97,10 +111,11 @@ node apply-plan.js --project <工程路径> --plan plans\plan.example.json --cap
 
 - 所有脚本都支持 `--session <可见会话ID>` 替代 `--project`，复用已打开的 GUI 会话且不关闭它。**推荐优先使用 `--session`**。
 - 会话 ID 用 `lceda-pro session list | Out-String` 查询，取 `origin:"user"` 且 `path` 指向目标工程的那条。
-- `--project` 可以是 `.eprj3` 文件或所在目录，目录会自动定位索引文件。
+- `--project` 可以是 `.eprj3` 文件或所在目录，目录必须恰好包含一个工程索引，存在歧义即拒绝。
 - 通用参数：`--timeout <ms>`、`--keep`（调试用，保留会话）、`--cli <路径>`。
 - `apply-plan.js` 额外支持 `--skip-drc`、`--capture [sch|pcb]`、`--drc-timeout <ms>`。
 - 所有命令只输出一个 JSON 信封 `{ ok, operation, data, error }`，失败时退出码为 1。
+- 创建会话不自动重试；通用工程入口可用 `--mode offline`，仅在本机帮助确认支持会话级模式后调用。`invoke` 超时不会取消编辑器代码：失败信封保留原始错误、`sessionId`、`codeFile` 和 `outcomeUnknown`，不得直接重放写入；自动打开的会话在结果不明或业务失败时保留供回读处理。
 
 ## 计划格式
 
@@ -111,20 +126,22 @@ node apply-plan.js --project <工程路径> --plan plans\plan.example.json --cap
 | `components[]` | `deviceName`、`designator`、`x`、`y` 必填；`libraryUuid`/`subPartName`/`rotation`/`pageName` 可选 |
 | `netFlags[]` | `net`、`x`、`y` 必填；`type`（默认 `Power`）、`rotation`、`pageName` 可选 |
 | `wires[]` | `points` 为 `[[x,y],...]` 折线，至少两点；`net`、`pageName` 可选 |
-| `schematicName` / `pageName` | 缺省取第一张原理图 / 第一页 |
+| `schematicName` / `pageName` | 多原理图须指定名称；Source 批处理缺省第一页，布局/自动连线在多图页时须显式指定 |
 | `save` | 默认 `true`，每批结束保存原理图 |
 
 执行顺序固定为 **元件 → 网络符号 → 导线**，因为网络符号先命名网络，导线再引用它。
+
+原理图坐标/短桩单位为 **10 mil**，PCB 坐标/线宽为 **mil**；DRC 配置有自己的 `unit`，不能将配置数值未经换算用于几何接口。
 
 ## 已验证行为与约束
 
 - 无头会话 `open --headless true` → `invoke --code-file` → `session close --destroy` 已在本机跑通。
 - `invoke` 的 `ok:true` 只表示代码执行完成；本层同时检查每个 Source API 返回的 `ok/error`，失败计入 `data.failed`。
 - `--args` 与 `--code` 受 Windows 约 32 KB 命令行限制：源码一律走 `--code-file`，计划按约 9000 字符分批。
-- Source API 写入后网表 / DRC 异步刷新（约 1 秒）；`apply-plan.js` 因此在新会话中做 DRC 与截图。
+- Source 写入后显式检查画布一致性与落盘屏障结果；不把固定延时作为完成依据。`apply-plan.js` 在同一会话完成写入和检查，避免重复打开窗口。
 - `sch_Drc.check(true,false,true)` 返回详细数组；只有 `fatalError + error` 为 0 才算通过，`warn` 单独计数。
 - 导线不做吸附：端点必须完全重合，相邻点必须水平或垂直，零长度段与斜线在本地校验即拒绝。
-- **版本相关行为**：旧机器 4.1.128 无头会话曾取不到图页，DRC 报 `doctype(0) not support`；当前 4.1.140 隐藏会话已验证原理图/PCB 打开及保存。DRC、截图和其他画布操作仍需单独验证，现有电路任务优先复用可见会话。
+- **版本相关行为**：旧机器 4.1.128 无头会话曾取不到图页；本轮 4.1.140 隐藏会话已验证原理图/PCB 打开保存、PCB DRC/飞线和 Gerber。真实器件全流程、截图等仍须按项目验证。
 - **写完必须等落盘**：`SCH_SourceDocument.waitForPersistReady({ projectId, timeoutMs })`，否则关闭会话时改动可能丢失（曾出现放置返回成功但工程文件中没有该器件）。
 - **落盘与画布是两条链路**：磁盘最新用 `waitForPersistReady`，画布/DRC 最新用 `sch_Document.waitForAllDocsConsistent`。
 - `SHOWDANDLING` 表示单端网络（该网络只有一个引脚），同名网络接到第二个器件引脚后即可消除；`CHECKFLOATPIN` 则是引脚完全没接线。
@@ -142,7 +159,7 @@ node sch-layout.js --session <会话ID> --plan plans\sch-layout.example.json --c
 - `moves[]` 必须明确给出位号和目标 `x/y`，不做黑盒自动排版；`grid` 缺省为 10，`stub` 缺省为 40。
 - `drawingArea` 限定专用元件摆放区，`titleBlock` 为禁入区；器件本体、标签或两者间距不合格时拒绝写入。
 - 检查器件重叠与间距、导线穿越符号、不同网络交叉、非正交线、标签压符号、标签互相重叠及标签脱离导线。
-- 网络标签与符号的保守间距由 `labelClearance` 控制，缺省为 2 格；普通短桩加大到 40mil，避免文字贴近符号。
+- 网络标签与符号的保守间距由 `labelClearance` 控制，缺省为 2 格；普通短桩为 40 个原理图单位（400 mil），避免文字贴近符号。
 - VCC/3V3 等电源标签放在器件上方，GND/VSS 标签放在同 X 坐标下方；`powerOffset` 控制到器件的距离。
 - 移动时只删除并重建属于目标器件的单引脚、带网络标签短桩；其他导线和标签保持不动。共享导线、多引脚直连线或无标签导线会在预检阶段报 `UNSUPPORTED_SHARED_WIRE`，不会静默改写。
 - `--dry-run` 只读取真实几何并模拟最终版面；`--check` 不移动器件，只检查当前原理图。写入后依次等待落盘与画布一致，再执行版面检查和可选 DRC/截图。
@@ -153,13 +170,13 @@ node sch-layout.js --session <会话ID> --plan plans\sch-layout.example.json --c
 
 ```powershell
 node auto-connect.js --session <会话ID> --designator U1 --stub 40 --capture
-node auto-connect.js --session <会话ID> --designator U1 --pins 4,8 --cleanup
+node auto-connect.js --session <会话ID> --designator U1 --pins 4,8 --cleanup --cleanup-ids <旧图元ID1,旧图元ID2>
 ```
 
-- 内部调用 `SCH_SourcePin.getGeometry`，按引脚 `side` 决定引出线方向（左侧向左、右侧向右）。
-- 短桩缺省为 40mil；已有器件需要整体移动并保持电源/地上下对齐时，优先使用 `sch-layout.js`。
+- 内部调用 `SCH_SourcePin.getGeometry`，支持左、右、上、下四个引脚方向，未知方向拒绝推断。
+- 短桩缺省为 40 个原理图单位（400 mil）；已有器件需要整体移动并保持电源/地上下对齐时，优先使用 `sch-layout.js`。
 - 网络名默认取引脚名，可用 `--net-map '{"4":"GND","8":"VCC"}'` 覆盖；`--pins` 限定只连部分引脚。
-- `--cleanup` 删除指定名称的旧网络符号（默认 VCC/GND）与全部旧导线，用于返工。
+- `--cleanup` 必须同时提供 `--cleanup-ids`，仅移除明确列出的旧网络符号/导线，不能删除目标器件或整页所有导线。省略 ID 列表即在写入前拒绝。
 - 结束后自动 `save` → 等落盘 → DRC → 可选截图，报告写入桌面产物目录的 `reports/`。
 
 ## 网表导出与独立连通性验证
@@ -187,9 +204,9 @@ node pcb-place.js --session <会话ID> --plan plans\pcb.example.json --skip-impo
 - 计划格式：`{ "importChanges": true, "pcb": [{ "designator": "U1", "x": 1000, "y": 1000, "rotation": 0 }] }`，坐标单位为 PCB 数据单位（mil），必须显式指定，不做自动布局。
 - 流程：导出原理图网表 → 激活 PCB → `importChanges(undefined, true)` 全量导入 → 逐个 `modify` 摆放 → **重新 `get` 回读坐标** → 保存 → 从焊盘重建 PCB 网表 → 与原理图逐脚 diff。
 - 比对错误类型：`MISSING_IN_PCB`、`EXTRA_IN_PCB`、`NET_MISMATCH`，全部为空才算通过。
-- **PCB 网表不要用 `pcb_Net.getNetlist()`**：本版本实测返回空字符串。脚本改用 `PCB_PrimitiveComponent.getAllPinsByPrimitiveId` 读取每个焊盘的 `PadNumber/Net/X/Y/Layer`，这是可靠的独立依据。
+- **PCB 网表仍使用真实焊盘比对**：本轮 `pcb_Net.getNetlist('EasyEDA')` 在独立焊盘夹具中超时，不能宣称该版本所有工程均支持或均不支持。脚本继续读取器件焊盘 `PadNumber/Net/X/Y/Layer`，同号焊盘网络冲突会失败；网络分配一致不等于铜已经连通。
 - **坐标回读必须带容差**：曾读回 `999.9999999999999` 而非 `1000`，脚本用 `1e-6` 容差判定，避免浮点误报。
-- `--skip-import` 用于已导入后的纯验证，避免重复全量导入；`save` 带 20 秒超时保护。
+- `--skip-import` 跳过全量导入，计划内的摆放仍会执行。保存不再使用无法取消底层操作的 20 秒竞速超时；受 CLI 总预算限制，结果不明时不得重试写入。`pcb-place.js` 回读坐标/旋转/图层，并对本地单 PCB 的 eprj3 核对实际存盘字段。
 
 ## 布局与布线
 
@@ -204,7 +221,7 @@ node pcb-route.js --session <会话ID> --plan plans\route.example.json --capture
 - 走线策略：同名焊盘对采用「顶层竖直引出 → 45° 倒角 → 过孔 → 底层水平通道 → 过孔 → 45° 倒角 → 顶层竖直引入」。过孔处也检查方向变化，不能用换层掩盖直角。
 - 参数：`width`（线宽 mil）、`offset`（首通道距焊盘排距离）、`pitch`（通道间距）、`chamfer`（倒角 X/Y 投影长度，默认 20mil）、`clearance`（异网铜边距，默认 6mil）、`topLayer`/`bottomLayer`（仅顶底铜层）、`viaHole`/`viaDiameter`。`offset` 必须大于 `chamfer`，焊盘 X 间距须大于两倍 `chamfer`；空间不足时报错，不退回直角。数值为演示默认，不代表所有工艺的制造能力或载流保证。
 - `nets` 可限定只布部分网络；`--dry-run` 只输出规划与交叉检查。
-- 验证：`styleErrors`、`crossings`、`rules.errors` 为空且没有遗漏/跳过网络才允许写入。检查角度、交叉、线宽、过孔铜边距和孔环，可配置矩形板框、禁布区及网络长度/过孔数限制。写前拒绝已有线段/过孔/铺铜的 PCB，避免重复叠加；该通道策略不提供完整障碍物避让，焊盘及特殊铜图元仍需客户端 DRC。写后同时读取 DRC 分组树和布尔判定，错误、未知结果、保存失败均导致命令失败。
+- 验证：`styleErrors`、`crossings`、`rules.errors` 为空且没有遗漏/跳过网络才允许写入。保留角度、交叉、线宽、孔环、板框/禁布区及网络限制检查；拒绝已有线段、圆弧、铜层折线、过孔和铺铜。该策略不提供完整障碍物避让，特殊铜仍须 DRC。写后比对实际几何（允许原生拆线）、孔径及本地 eprj3 存盘记录，要求详细 DRC 无违规/无失败项、全部飞线分页读完且为零；未知结果不能通过。
 - `netRules` 显式指定网络类别和约束；差分、时钟、RF 等专用网络拒绝套用通道路由。它不从网名推断协议，也不计算阻抗、回流完整性或载流能力。
 
 新规则每个双焊盘网络生成 5 段线与 2 个过孔（8 网络共 40 段、16 过孔）。`npm run test:route` 验证倒角、连通端点、角度拒绝、斜线交叉和写入前门禁。历史 24 段走线的客户端验收属于旧策略；当前版本验证结果见 SESSION_HANDOFF，不自动修改已有工程。
@@ -220,6 +237,7 @@ node pcb-pour.js --session <会话ID> --plan plans\pour.example.json --capture
 - 板边检查仅支持单个无圆角、轴对齐矩形，覆盖走线半线宽、过孔外径、常见焊盘外形和旋转；未知外形报未覆盖并失败，不能仅凭焊盘中心宣称通过。`--edge-limit` 默认 10mil。
 - 铺铜用 `pcb_MathPolygon.createPolygon(['R',x,y,w,h,0,0])` 造轮廓，创建后必须 `rebuildCopperRegion()`，再用 `getCopperRegion().getState_PourFills()` 确认填充区域非空；保存、重建失败或未知结果均失败。显式给出网络、矩形和顶底层，不重复追加已有铺铜。
 - 示例铺铜轮廓内缩 100mil，仅适用于示例板框；实际计划需匹配本板外形及工艺要求。铺铜后自动运行 PCB DRC；填充存在不证明无孤铜或网络全部连通。
+- 当前铺铜输出显式标记 `persistence.verified:false` 和 `designVerified:false`：尚未对磁盘 POUR/POURED 的完整填充几何做语义比对。`ok` 仅表示已完成的内存操作及检查，不能当作持久化/制造验收。
 - 脚本只关闭自己打开的 CLI 会话，不会触碰你在 GUI 中打开的窗口。
 
 ## Agent 接入

@@ -1,0 +1,367 @@
+{
+  "date": "2026-12-27",
+  "cliVersion": "4.1.140.8cc86230",
+  "artifactDirectory": "C:\\Users\\whlhz\\Desktop\\easyeda-api-audit-20261227",
+  "guides": [
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/guide/",
+      "sha256": "3c1f1180bb8759cb441090a3580277f22d8a281daf978839978ae5cc86422ca9"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/guide/ancillary-projects.html",
+      "sha256": "7ae13b65116d6e25459a0d6fe586ff6d631734e6eda4b6dbbd458ea162aa15d1"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/guide/ancillary-projects/easyeda-api-sdk.html",
+      "sha256": "50fbdd1edb1868f71eef2326ab47f9ca60a402c551f74c19155097197e303e54"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/guide/ancillary-projects/pro-api-types.html",
+      "sha256": "f9f678672fde3a63be65f0332d1f77936272bcd03dca316ae76a063b7f309967"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/guide/cli.html",
+      "sha256": "122a937a9112e26d573d4e6ccec8d3883a0f2d1dbe39fba69090767eb213fbb9"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/guide/error-handling.html",
+      "sha256": "cc9c820bae208a24f41d9aee0ae990a363a19ca27097600fb533554ed9c4efd5"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/guide/extension-json.html",
+      "sha256": "80889df36cb02cb0d243c7188418165701b2f45056a135ac36996f4a7caeee03"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/guide/extensions-marketplace.html",
+      "sha256": "950041ca1df940cd3ae9a08697babec07c768b52508ebfb897491f81db0d3dad"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/guide/how-to-start.html",
+      "sha256": "7f952e81e3f35f604ba4dcc3e8cc0a71f79f3761e7c2c89087151aea5a82f249"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/guide/i18n.html",
+      "sha256": "fa6dc42fac02ceaefdeeb256e73f2b9a14338f975e27987a65fcf7d502178f18"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/guide/inline-frame.html",
+      "sha256": "466b0863b9c3f242a8643309b48755f4bf8b758b0e89e337c58ca5ffa6710e33"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/guide/invoke-apis.html",
+      "sha256": "e72f4016453d45b67809f0fff1bec9b341af7512f0b7f1942702f4e89139cb53"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/guide/stability.html",
+      "sha256": "2abc351b982403421ebe0107309f0f76e5bdd523c1e06eeb69fca1755cdb2d48"
+    }
+  ],
+  "agentGuide": {
+    "url": "https://prodocs.lceda.cn/docs/cli-for-ai.md",
+    "sha256": "44ca79d1ea597812cec6d2ec8b2a19c15225d793a6b4a696e26f39d1008e1a83"
+  },
+  "references": [
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/reference/pro-api.pcb_drc.createdifferentialpair.html",
+      "sha256": "1b5464fa536ad60b472ca38e29be018999fec06c0b567fb34b7464189f391399"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/reference/pro-api.pcb_drc.getalldifferentialpairs.html",
+      "sha256": "d17de481e4930d1c3f6feec9d47e56e76403bcb20f0def039ad06f080a61f63a"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/reference/pro-api.pcb_drc.checkdetailed.html",
+      "sha256": "d9db5ee0a105bc8406aa3f5e1dd7573dda17cfb706dbfd784cfbdbacb9832dcd"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/reference/pro-api.pcb_drc.overwritecurrentruleconfiguration.html",
+      "sha256": "3fe31e26dd2104421692d1cb2e4cd34d4b5c4f571ea51cf432b54ef6d5131789"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/reference/pro-api.pcb_drc.getnetrules.html",
+      "sha256": "27c1bad90e9ea26b2f9a4a3972c64e10cd60b1c6cf3f614b52e60feaad319f03"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/reference/pro-api.pcb_document.save.html",
+      "sha256": "d61a2555e11bcd9d3e78617044f47e9877e08fc9db3b3f089283077486f1612e"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/reference/pro-api.pcb_document.startautorouting.html",
+      "sha256": "b80268289cf20b8b73e9c06c9c6590b610d3ccda5c7e7df918fd7a6731d0c4f7"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/reference/pro-api.pcb_document.getratlines.html",
+      "sha256": "c17bcc841fbec2f1c901e517c868cef5446d97f95e03f52cab62273c9933a47d"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/reference/pro-api.sch_document.waitforalldocsconsistent.html",
+      "sha256": "a38835c717211b6b02a4a2d4a37f274fa7db1d55bd8c0715c91d160119b9f6f3"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/reference/pro-api.sch_sourcedocument.waitforpersistready.html",
+      "sha256": "c45a0feea3e5ea69a1c57fed8820e44bc1dfeee46ef61b378a334cf7bb9c784d"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/reference/pro-api.ipcb_autoroutepairclass.html",
+      "sha256": "e0537c997f436fe7622b701bf1e9e0c967295217341b2b88d2754d8f06422754"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/reference/pro-api.ipcb_autorouteengineconfig.html",
+      "sha256": "ae891f7d44f5ab52dea91af179aa0fb8558c40e96556864a35b5227b765a480d"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/reference/pro-api.pcb_net.getnetlength.html",
+      "sha256": "67b336de1a08e308e2027435490fb74fe0851a59ebdf6d2e00abf3dc19db8400"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/reference/pro-api.pcb_manufacturedata.getgerberfile.html",
+      "sha256": "1a3ffcd1afc5a5a46374b1873b2760110717d9eaa2cbf73589b2ac7017f7bb8b"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/reference/pro-api.pcb_manufacturedata.getnetlistfile.html",
+      "sha256": "a960cfbf96520f972d1223de1092b27928be7181c353f172cc51fdb8eed354fd"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/reference/pro-api.sys_unit.html",
+      "sha256": "c4463f7796419c75d79410eb3a2f4e629b25de32b70a6066e6adc20abd0b8e4b"
+    },
+    {
+      "url": "https://prodocs.lceda.cn/cn/api/reference/pro-api.epcb_layerid.html",
+      "sha256": "b71578f059d5f6cf7103790158b6b229d1c36463b18ad9b2888bfe8e102242d3"
+    }
+  ],
+  "localCliSnapshots": [
+    {
+      "file": "DMT_EditorControl.json",
+      "sha256": "8fe6d1387c4bbd8f52fca92a5bb4a52f736a2e9521a02294e0c7645808f3bc95"
+    },
+    {
+      "file": "DMT_Project-waitForReady.json",
+      "sha256": "2910ebc7f839b1e21990b1f5cb011f07cf7d02580debd035fe7afa02dbb8eb9b"
+    },
+    {
+      "file": "DMT_Project.json",
+      "sha256": "31de44aa0e2be89a36d812b7d1bb4a316cb4bccc928fbdb20d83ca2f717cf0ea"
+    },
+    {
+      "file": "IPCB_AutoRouteEngineConfig-None.json",
+      "sha256": "eeb41c63787ae984b2a17b079e1dc1f6543aae83e3c2920fba6c6f25f7be9a1c"
+    },
+    {
+      "file": "IPCB_AutoRoutePairClass-None.json",
+      "sha256": "90a3d87289a696fa5b785e4c3a49f2dd28f82a221b2ba8bcbb33ce4bc1964cb3"
+    },
+    {
+      "file": "IPCB_AutoRoutingProps.json",
+      "sha256": "218ef1c89bed45b3df20eccceed526fcde1ad225fdbbaf2967553af7df2fbc4a"
+    },
+    {
+      "file": "IPCB_DifferentialPairItem.json",
+      "sha256": "e4cdb77530d4a1bac46528a35a6018e42249ff175e38f8dca2b09d4602681ec0"
+    },
+    {
+      "file": "IPCB_DrcResult-None.json",
+      "sha256": "576dabd7ca5fc8626ef46eb60b319c8af9c21afad05ab269287c94c2f71f73b9"
+    },
+    {
+      "file": "IPCB_PrimitiveLine.json",
+      "sha256": "8ac1649de6350fa615bf6c29e8f9f8b090edbdf9b26a2b78a4f78b358fe77f5e"
+    },
+    {
+      "file": "IPCB_PrimitiveVia.json",
+      "sha256": "4c24e37654d277b7dfe64a62580f025048453ffc9b7b96b5a652abb0d3e28879"
+    },
+    {
+      "file": "PCB_Document-getAutoJobLog.json",
+      "sha256": "d21782946144fe413bb57a88c4483a940cafdccba9f0323ff72d5b9a46613fbd"
+    },
+    {
+      "file": "PCB_Document-getAutoJobStatus.json",
+      "sha256": "e04219aacce89ba819f3df2fa7f363f259b39f1f257ff24a7042ef8ffe2eedcf"
+    },
+    {
+      "file": "PCB_Document-getRatlines.json",
+      "sha256": "d9fade9ed5f40f4167eae78b130d5ee586c59024c531225c4021d4ad8c36481b"
+    },
+    {
+      "file": "PCB_Document-save.json",
+      "sha256": "b6b4b716c3134574937f02ed622f51d60d4182b538d00545a39764910e24cb19"
+    },
+    {
+      "file": "PCB_Document-startAutoRouting.json",
+      "sha256": "773f30d520073641f67b9ba6586d9a0d92d72127764e4896c7a001d02fb443d6"
+    },
+    {
+      "file": "PCB_Document.json",
+      "sha256": "52e5bfde4572c4494617184830826e9d21ce35c623a334fc7123432de9835998"
+    },
+    {
+      "file": "PCB_Drc-checkDetailed.json",
+      "sha256": "1fb3fa2bdb1f46699476ca65984b7e7f19d05f946e802d724f03761585207607"
+    },
+    {
+      "file": "PCB_Drc-createDifferentialPair.json",
+      "sha256": "9eba71225739f4544f71da88fa0643beeaf349ae7b0759fbf241512f8386f61f"
+    },
+    {
+      "file": "PCB_Drc-getAllDifferentialPairs.json",
+      "sha256": "ad129bcd9bf59e5b55a276b6808590282804495a3507929de7d67538f3ffad43"
+    },
+    {
+      "file": "PCB_Drc-getAllEqualLengthNetGroups.json",
+      "sha256": "95a5cfc73ac35ec5237bd52a4f1ba2bc1859a563089fd1517b568ac380b7ab59"
+    },
+    {
+      "file": "PCB_Drc-getCurrentRuleConfiguration.json",
+      "sha256": "e1ea56ec43c6130a91057e1c45697acdfc5b2c2f781ac2a535fcd30d9f50d298"
+    },
+    {
+      "file": "PCB_Drc-getNetRules.json",
+      "sha256": "f50c43a632bf941ed0b2daa12716a1d9899862cf71d133b1843cbe47f63f3f3f"
+    },
+    {
+      "file": "PCB_Drc-overwriteCurrentRuleConfiguration.json",
+      "sha256": "478803ee07e72145900f0d3534951733969cf2a7b29d06091e3f5d31bba31e34"
+    },
+    {
+      "file": "PCB_Drc.json",
+      "sha256": "53d4031e1c6c91404008ea7b72d221d299bdb35924bb386e6857af617a83af7f"
+    },
+    {
+      "file": "PCB_ManufactureData-getGerberFile.json",
+      "sha256": "1f3aef156a5aa5dfd6ae7b97aeed4c17a3ad3c51afcbe500d3c5e44a199a23fe"
+    },
+    {
+      "file": "PCB_ManufactureData-getNetlistFile.json",
+      "sha256": "dc2390d5d53c9d4623fb4f886bef6e01138f84fb376a0e0469f9cb818dfce150"
+    },
+    {
+      "file": "PCB_ManufactureData.json",
+      "sha256": "bbc8981b8b1701fe284db3dc3d50904d2825fc9019f4b1a9bfc9832a78626d7b"
+    },
+    {
+      "file": "PCB_Net-getNetLength.json",
+      "sha256": "6e871478137b1653c87ea4af83e4849390035b4762f39989683b904f3f467c6d"
+    },
+    {
+      "file": "PCB_Net-getNetlist.json",
+      "sha256": "bcb299d61bdbc9c693694c0640772266a1e9f63f320bdd7b3209a28bb5d65c0c"
+    },
+    {
+      "file": "PCB_Net.json",
+      "sha256": "09d981faa5ac254edd20c84c0493f7a89ed2ee554ee4cd8d880561267399945a"
+    },
+    {
+      "file": "PCB_PrimitiveArc-getAll.json",
+      "sha256": "53e97fb48a12dafa1c64ba5587e4335f99f23a5054b211c65ca63b1119273b8f"
+    },
+    {
+      "file": "PCB_PrimitiveLine-create.json",
+      "sha256": "235244c7d34a9bf89cec6536f7066ea0ee7c5832fda349df75bbee43187fa84b"
+    },
+    {
+      "file": "PCB_PrimitiveLine-get.json",
+      "sha256": "ae11561ffd7b95908763910a42df00e38cfd2f586fe6d3278d0083adf714ce76"
+    },
+    {
+      "file": "PCB_PrimitiveLine.json",
+      "sha256": "e14958bed96f0d0045684ebac971461cb58e2772834fb4f1d99771f2a7857484"
+    },
+    {
+      "file": "PCB_PrimitivePad-create.json",
+      "sha256": "f123b262c121cf31c5855ce97dec463dc14907cb5ba392112b9d65bf21c6e724"
+    },
+    {
+      "file": "PCB_PrimitivePad-getAll.json",
+      "sha256": "2f52f960fbcc29be2c099135545767fb5e69cc752ce92d00ace1f6ae467a8728"
+    },
+    {
+      "file": "PCB_PrimitivePolyline-getAll.json",
+      "sha256": "a56733435f5a0673853599a59601388f228ef01e9cebc00de2360827b923d1f2"
+    },
+    {
+      "file": "PCB_PrimitiveVia-create.json",
+      "sha256": "d332c54d0866cc37365168eb1b4d719b115e1436b9b03b4cc5affc2c11c4fb0f"
+    },
+    {
+      "file": "PCB_PrimitiveVia-get.json",
+      "sha256": "b6ee2925faa3a74072f4d0ee8e21bdc6e701860bf8c56970f4aec95baf1c0cd9"
+    },
+    {
+      "file": "PCB_PrimitiveVia.json",
+      "sha256": "5ac50032e722aee3a6c470fb311d80a62ba9fc2194b0e8e1ad3f4bf1939a6930"
+    },
+    {
+      "file": "SCH_Document-waitForAllDocsConsistent.json",
+      "sha256": "5ce3a342cf94b6faa31582678f6e891e29943b8a3cbe6b4761e2f501bc207bc8"
+    },
+    {
+      "file": "SCH_Document.json",
+      "sha256": "48554bef1482a92b54ead762f2b43c570ff786a273e0427eed909a4bc3a25c3d"
+    },
+    {
+      "file": "SCH_ManufactureData.json",
+      "sha256": "1b7102a243ad002ccb94087221efb3cddc1191a556b5ffcece22e6e8a41e4d46"
+    },
+    {
+      "file": "SCH_SourceDocument-waitForPersistReady.json",
+      "sha256": "cbdd875659641c9c50cb1b89c547ba14fdbd66fde1058f11f70bf79e0916027b"
+    },
+    {
+      "file": "SCH_SourceDocument.json",
+      "sha256": "d14fdb70c49a8a41ecbc789ea9cc2e31d8d4accd736a18c7723b3fcf7895b138"
+    },
+    {
+      "file": "SCH_SourcePin-getGeometry.json",
+      "sha256": "0b403c29208b2c91e595645dffd446252e11fce686eb6a2a169798582ac673e8"
+    },
+    {
+      "file": "search-delay.json",
+      "sha256": "cd36622d98319aeb324c0e9100f355526e762a752cb477fe9757a62d63698dbb"
+    },
+    {
+      "file": "search-differential.json",
+      "sha256": "44209d12f22ea36a9a21294d307d7eb216a91bd9f1507a699188f2f299bf0916"
+    },
+    {
+      "file": "search-impedance.json",
+      "sha256": "7dd3845cf05fad76b2d3ad65094623454ff64804d685bdbfc468fefc1719ae0d"
+    },
+    {
+      "file": "search-length.json",
+      "sha256": "bd2f5a982c6bb7dcbf1457f8f428e2ae446019006e62be5a409f39aeb536e722"
+    },
+    {
+      "file": "search-routing.json",
+      "sha256": "d1e014f895314cde303f95f8f586daa6b6b31a56742adbc772fbea5c70e9e71b"
+    },
+    {
+      "file": "search-rule.json",
+      "sha256": "2c9e66dc04b7c413c71d7149e2b85a84e34a4af5f565c4c0bac407a5cca96f26"
+    },
+    {
+      "file": "SYS_Environment.json",
+      "sha256": "34c14765a1a6be0d95e8910eff84a42cd42fb3f29a21a41fb9f0ad07687cd1a7"
+    },
+    {
+      "file": "TMPcbComponent.json",
+      "sha256": "532e04356f5bf4f0a5886507fcbc1a95dfcd7d3b85ad058e824d2bee5562511a"
+    },
+    {
+      "file": "TPcbLine.json",
+      "sha256": "777511b04637f4c571eb14d85066450e43ef78d14ef74d4925ecd1b00d98479f"
+    },
+    {
+      "file": "TPcbPour.json",
+      "sha256": "d2f97e4ca0b0097405a4388b459033046dbe0ea6cc9d0653d925cb8a205b5708"
+    },
+    {
+      "file": "TPcbPoured.json",
+      "sha256": "1756f4dff3f2dbf0300b36c93124baef5f33db8e70071767366b81b413e6d248"
+    },
+    {
+      "file": "TPcbVia.json",
+      "sha256": "25983d6697532f8f877cab23dfe6583f3e63d5cbf5f4132b1f93c617fb12d01b"
+    }
+  ]
+}

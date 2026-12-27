@@ -17,5 +17,5 @@ try {
     CLI.print(OPERATION, result);
   }
 } catch (e) {
-  CLI.print(OPERATION, result || null, { code: e.code || 'ERROR', message: e.message });
+  CLI.print(OPERATION, result || null, { code: e.code || 'ERROR', message: e.message, sessionId:e.sessionId, outcomeUnknown:e.outcomeUnknown, codeFile:e.codeFile });
 }

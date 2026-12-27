@@ -24,6 +24,7 @@ try {
     pageName: args.page || undefined,
     stub: args.stub ? Number(args.stub) : 40,
     cleanup: !!args.cleanup,
+    cleanupIds: args['cleanup-ids'] ? String(args['cleanup-ids']).split(',').map(s=>s.trim()) : undefined,
     cleanupNames: args['cleanup-names'] ? String(args['cleanup-names']).split(',') : ['VCC', 'GND'],
     pins: args.pins ? String(args.pins).split(',').map((s) => s.trim()) : undefined,
     netMap: args['net-map'] ? JSON.parse(args['net-map']) : undefined

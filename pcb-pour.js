@@ -32,6 +32,8 @@ try {
     pours: result.pours,
     failed: result.failed,
     saveError: result.saveError,
+    persistence: result.persistence,
+    designVerified: false,
     edge: edgeCheck(rect, result.geometry, edgeLimit)
   };
   if (args.capture) {
