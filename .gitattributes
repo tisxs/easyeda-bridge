@@ -1,0 +1,4 @@
+templates/blank-4.1.140/*.eprj3 text eol=lf
+templates/blank-4.1.140/**/*.esch2 text eol=lf
+templates/blank-4.1.140/**/*.epcb2 text eol=lf
+templates/blank-4.1.140/**/*.ecfg text eol=lf

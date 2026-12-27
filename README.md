@@ -10,19 +10,64 @@ Agent ──MCP / Node──▶ easyeda-bridge ──CLI──▶ JLCEDA Pro 编
 
 Agent 只提交 JSON 计划；会话开关、分批、超时、保存、DRC、截图与结构化回传由本层负责。
 
+## 当前工程与交接
+
+当前工作工程是桌面 `C:\Users\whlhz\Desktop\feiwon\feiwon.eprj3`。用户将在其他终端绘制电路；截至本次交接，工程仍为空白，仅有 A4 图框和空 PCB。
+
+已确定方案：官方 **STLINK-V3MODS 模块底板**，SWD + SWO + 复位，USB-C 供电，目标板自行供电。官方引脚及封装资料尚未取得，离线模糊搜索未找到准确模块。详见 [SESSION_HANDOFF.md](SESSION_HANDOFF.md)，接手时重新读取实际工程和会话状态。
+
+仓库保留桥接源码、示例计划、运行必需的空白模板和测试。`tmp/`、`reports/`、`screenshots/`、`projects/` 为忽略的运行产物目录，已清理，命令会按需重建。示例计划来自历史双器件演示，不能直接应用到 feiwon。
+
 ## 环境
 
-- Windows + Node.js >= 18（本机验证 v24.11.1）
-- JLCEDA Pro CLI（本机 `D:\lceda-pro\lceda-pro.exe`，编辑器 4.1.128）
+- Windows + Node.js >= 18（当前本机 v26.1.0）
+- JLCEDA Pro CLI（当前本机 `D:\Software_Tool\lceda-pro\lceda-pro.exe`，编辑器 4.1.140）
+- 官方 CLI 从 V4.1.70 起内置；现有脚本部分接口需要更新版本，本次离线创建及验收在 4.1.140 验证
 - 路径写在 `config.json` 的 `cliPath`，也可用 `LCEDA_PRO_CLI` 或 `--cli` 覆盖
 
 自检（PowerShell 下必须接 `| Out-String`，否则看不到输出）：
 
 ```powershell
-& 'D:\lceda-pro\lceda-pro.exe' doctor | Out-String
+& 'D:\Software_Tool\lceda-pro\lceda-pro.exe' doctor | Out-String
 ```
 
-期望 `connected:true`、`versionMatch:true`。
+编辑器服务运行时应返回 `connected:true`、`versionMatch:true`；服务尚未启动时 `connected:false` 不等于安装失败。CLI 会写应用日志目录，受限终端需要相应写权限。
+
+## 离线新建完整工程
+
+```powershell
+node create-project.js --out 'C:\Users\whlhz\Desktop\my-board'
+# 可选：用本地客户端严格格式校验，再两轮打开、保存、关闭验证
+node create-project.js --out 'C:\Users\whlhz\Desktop\another-board' --verify
+# 对已生成且未打开的空白工程单独复核（会保存文档）
+node project-verify.js --project 'C:\Users\whlhz\Desktop\my-board'
+```
+
+默认创建只读本地模板、写本地文件，**不需要启动 EDA、不调用 CLI、不联网、无需登录或安装 npm 依赖**。模板由 4.1.140 官方客户端在全离线模式生成，已完成客户端重开验证。
+
+以上路径是新建工程示例；不要用已有 `feiwon` 再执行创建。`project-verify.js` 只用于空白工程，且会保存文件，不用于已开始绘图的工程验收。
+
+```text
+my-board/
+├── my-board.eprj3
+├── sch/Schematic1/
+│   ├── P1.esch2
+│   └── Schematic1.ecfg
+└── pcb/PCB1.epcb2
+```
+
+- `.eprj3` 是工程索引，必须与 `sch/`、`pcb/` 一起保留；原理图实际扩展名为 `.esch2`，PCB 为 `.epcb2`。
+- 包含一块板、带 A4 图框的空原理图和空 PCB；板框及电路内容可随后通过现有桥接添加。
+- `--out` 为新工程的最终目录，可使用中文/空格路径；工程名默认为目录名。可显式传 `--name`，但必须与目录名一致。`--description` 设置描述。
+- 已有目录/文件一律拒绝，无覆盖参数。先在临时目录生成并校验，再独占创建目标目录，工程索引最后写入；失败时只清理本次写入的文件。
+- 每次生成独立的文档/板标识，并同步更新工程关联和内嵌图框引用。模板文件有摘要检测，发现意外修改即拒绝创建。
+- `--verify` 会启动脚本专用的隐藏 `OFFLINE` 会话，不改变全局模式、不关闭用户会话。要求支持 `open --mode offline` 的 CLI，当前验证版本为 4.1.140；其他旧版本未验证。客户端需要对自己的日志目录有写权限。
+- 输出仍为 JSON 信封。可选客户端验证失败时，已生成工程保留，`ok:false`、`data.project` 返回实际路径；未加 `--verify` 时 `validation.editor` 为 `not-run`，不冒充客户端验收。
+- 官方单文件校验中的跨文件引用 `info` 由桥接的工程级关联检查补足；不做生产制造检查。
+
+测试：`npm run test:project`。本机 9 项测试通过，包括中文路径、引用损坏拒绝、并发保护、失败清理，以及 Node 26 权限模型下禁止网络与子进程时创建成功。
+
+实现说明见 [离线创建方案](docs/offline-project-design.md)，模板来源见 [模板说明](templates/blank-4.1.140/README.md)。
 
 ## 基础任务脚本
 
@@ -64,7 +109,7 @@ node apply-plan.js --project <工程路径> --plan plans\plan.example.json --cap
 - Source API 写入后网表 / DRC 异步刷新（约 1 秒）；`apply-plan.js` 因此在新会话中做 DRC 与截图。
 - `sch_Drc.check(true,false,true)` 返回详细数组；只有 `fatalError + error` 为 0 才算通过，`warn` 单独计数。
 - 导线不做吸附：端点必须完全重合，相邻点必须水平或垂直，零长度段与斜线在本地校验即拒绝。
-- **无头会话限制（4.1.128 实测）**：`open --headless true` 拿不到原理图图页，`sch_Drc.check` 报 `doctype(0) not support`，`activateDocument` 返回 `false`。DRC、截图、按位号查找器件等画布操作必须在可见 GUI 会话执行。
+- **版本相关行为**：旧机器 4.1.128 无头会话曾取不到图页，DRC 报 `doctype(0) not support`；当前 4.1.140 隐藏会话已验证原理图/PCB 打开及保存。DRC、截图和其他画布操作仍需单独验证，现有电路任务优先复用可见会话。
 - **写完必须等落盘**：`SCH_SourceDocument.waitForPersistReady({ projectId, timeoutMs })`，否则关闭会话时改动可能丢失（曾出现放置返回成功但工程文件中没有该器件）。
 - **落盘与画布是两条链路**：磁盘最新用 `waitForPersistReady`，画布/DRC 最新用 `sch_Document.waitForAllDocsConsistent`。
 - `SHOWDANDLING` 表示单端网络（该网络只有一个引脚），同名网络接到第二个器件引脚后即可消除；`CHECKFLOATPIN` 则是引脚完全没接线。
@@ -117,6 +162,8 @@ node netlist.js --session <会话ID> --out reports\my-netlist.json
 
 ## PCB 导入、摆放与两侧网表比对
 
+下述电路操作的实测数据来自旧机器 4.1.128 的双器件演示工程，不代表当前 feiwon 已有这些内容或通过验证。
+
 ```powershell
 node pcb-place.js --session <会话ID> --plan plans\pcb.example.json --capture
 node pcb-place.js --session <会话ID> --plan plans\pcb.example.json --skip-import
@@ -164,15 +211,14 @@ node pcb-pour.js --session <会话ID> --plan plans\pour.example.json --capture
 
 ```toml
 [mcp_servers.lceda-pro]
-command = 'D:\lceda-pro\lceda-pro.exe'
+command = 'D:\Software_Tool\lceda-pro\lceda-pro.exe'
 args = ["--mcp", "stdio"]
 ```
 
-分工建议：MCP 用于探索（`doc api`、会话查询、一次性小改动），批量规整操作走这里的六个脚本，保证可复现、可审计。
+以上为配置示例，不表示当前终端已经配置 MCP。MCP 可用于文档查询和环境探索，批量操作使用仓库中的任务脚本。
 
-## 下一步
+## 继续开发
 
-1. 在一个**复制出来的测试工程**上跑 `apply-plan.js`，确认元件、网络符号、导线与 DRC 全链路。
-2. 用 `doc api --search` 核对 `LIB_Symbol.getGeometry`，把引脚坐标读取加入计划生成，替代手写坐标。
-3. 增加 `netlist` 导出与逐脚比对，作为 DRC 之外的第二道校验。
-4. 需要 PCB 侧时，再补 `importChanges` + `pcb_PrimitiveComponent.modify` 的批量摆放脚本。
+1. 其他终端按 [交接记录](SESSION_HANDOFF.md) 接手 feiwon，先取得官方模块的可靠引脚和封装资料。
+2. 对真实选用器件读取几何，生成专用计划；旧布局联动只支持单引脚带标签短桩，旧路由脚本只支持特定焊盘对策略。
+3. 新电路写入后重新检查落盘、原理图/PCB 网表、DRC 和截图；历史演示结果不能替代新工程验收。

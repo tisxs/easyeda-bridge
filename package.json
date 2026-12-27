@@ -12,6 +12,8 @@
     "node": ">=18"
   },
   "scripts": {
+    "create-project": "node create-project.js",
+    "test:project": "node --test test/project-create.test.js",
     "place": "node place.js",
     "netflag": "node netflag.js",
     "wire": "node wire.js",
