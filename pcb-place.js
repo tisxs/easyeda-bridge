@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const CLI = require('./lib/cli');
+const { artifactDir } = require('./lib/artifacts');
 const pcbSnippet = require('./lib/pcb');
 const { simplify, statsOf, compareNetlists } = require('./lib/netlist');
 const { runCapture, writeBase64, writeReport } = require('./lib/tasks');
@@ -40,9 +41,9 @@ try {
   };
   if (args.capture) {
     const shot = runCapture(bin, args.session, { doc: 'pcb', pageIndex: 0, timeout: 120000 });
-    report.screenshot = writeBase64(path.join(CLI.ROOT, 'screenshots'), shot.name || 'pcb', shot);
+    report.screenshot = writeBase64(artifactDir('screenshots'), shot.name || 'pcb', shot);
   }
-  report.ok = report.failed.length === 0 && report.netlistProblems.length === 0;
+  report.ok = result.ok === true && !report.saveError && report.failed.length === 0 && report.netlistProblems.length === 0;
   const file = writeReport('pcb-place', report);
   CLI.print(
     OPERATION,

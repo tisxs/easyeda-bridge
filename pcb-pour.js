@@ -2,41 +2,14 @@
 const fs = require('fs');
 const path = require('path');
 const CLI = require('./lib/cli');
+const { artifactDir } = require('./lib/artifacts');
 const pourSnippet = require('./lib/pour');
 const { runCapture, writeBase64, writeReport } = require('./lib/tasks');
 
 const OPERATION = 'pcb_pour';
 
-function rectOf(outline) {
-  const p = outline.polygon || outline;
-  if (p[0] !== 'R') throw new Error(`unsupported outline shape: ${p[0]}`);
-  const [, x, y, width, height] = p;
-  return { minX: Math.min(x, x + width), maxX: Math.max(x, x + width), minY: Math.min(y - height, y), maxY: Math.max(y - height, y) };
-}
-
-function edgeCheck(rect, geometry, limit) {
-  const items = [];
-  const distance = (x, y) => Math.min(x - rect.minX, rect.maxX - x, y - rect.minY, rect.maxY - y);
-  for (const line of geometry.lines) {
-    for (const [x, y] of [[line.x1, line.y1], [line.x2, line.y2]]) {
-      items.push({ kind: 'track', net: line.net, layer: line.layer, x, y, distance: distance(x, y) - (line.width || 0) / 2 });
-    }
-  }
-  for (const via of geometry.vias) {
-    items.push({ kind: 'via', net: via.net, x: via.x, y: via.y, distance: distance(via.x, via.y) - (via.diameter || 0) / 2 });
-  }
-  for (const pad of geometry.pads) {
-    items.push({ kind: 'pad', ref: `${pad.ref}.${pad.pad}`, net: pad.net, x: pad.x, y: pad.y, distance: distance(pad.x, pad.y) });
-  }
-  items.sort((a, b) => a.distance - b.distance);
-  return {
-    boardRect: rect,
-    limit,
-    minimum: items[0] || null,
-    violations: items.filter((i) => i.distance < limit),
-    checked: items.length
-  };
-}
+const { rectOf, edgeCheck } = require('./lib/board-edge');
+const { pcbDrcSnippet } = require('./lib/drc');
 
 try {
   const args = CLI.parseArgs(process.argv.slice(2));
@@ -47,6 +20,9 @@ try {
   }
   const plan = args.plan ? JSON.parse(fs.readFileSync(path.resolve(args.plan), 'utf8')) : {};
   if (args['check-only']) plan.checkOnly = true;
+  const edgeLimit = args['edge-limit'] === undefined ? 10 : Number(args['edge-limit']);
+  if (!Number.isFinite(edgeLimit) || edgeLimit < 0) throw new Error('edge limit must be finite and nonnegative');
+  if (plan.edgeClearance === undefined) plan.edgeClearance = edgeLimit;
   const bin = CLI.findCli(args.cli);
   const result = CLI.invoke(bin, args.session, pourSnippet(), { args: { plan }, timeout: Number(args.timeout) || 300000 });
 
@@ -56,14 +32,15 @@ try {
     pours: result.pours,
     failed: result.failed,
     saveError: result.saveError,
-    edge: edgeCheck(rect, result.geometry, Number(args['edge-limit']) || 10)
+    edge: edgeCheck(rect, result.geometry, edgeLimit)
   };
   if (args.capture) {
     const shot = runCapture(bin, args.session, { doc: 'pcb', pageIndex: 0, timeout: 120000 });
-    report.screenshot = writeBase64(path.join(CLI.ROOT, 'screenshots'), shot.name || 'pcb', shot);
+    report.screenshot = writeBase64(artifactDir('screenshots'), shot.name || 'pcb', shot);
   }
+  report.drc = CLI.invoke(bin, args.session, pcbDrcSnippet(), { timeout: Number(args.timeout) || 180000 });
   const emptyPour = result.pours.filter((p) => p.filled !== true);
-  report.ok = result.failed.length === 0 && report.edge.violations.length === 0 && (plan.checkOnly || emptyPour.length === 0);
+  report.ok = result.ok === true && !result.saveError && result.failed.length === 0 && report.edge.passed && report.drc.passed === true && (plan.checkOnly || emptyPour.length === 0);
   const file = writeReport('pcb-pour', report);
   CLI.print(
     OPERATION,

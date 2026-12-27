@@ -6,7 +6,7 @@
 
 - 桥接位于 `C:\Users\whlhz\Desktop\easyeda-bridge`。
 - 实际电路工程位于 **`C:\Users\whlhz\Desktop\feiwon\feiwon.eprj3`**，不在仓库内。保留整个 `feiwon` 文件夹，不能只复制工程索引。
-- 用户明确表示：**电路板绘制将在其他终端进行，本终端只更新文档和清理临时产物，不继续绘图。**
+- 用户明确表示：**feiwon 电路板绘制在其他终端进行。** 本终端最新任务是根据电子硬件设计学习中心完善桥接、验证并同步 Git；不改动 feiwon。允许在桌面独立临时工程中验证桥接。
 - `feiwon` 由离线创建功能生成，包含一块板、一张带 A4 图框的原理图、一块空 PCB。只进行了读取工程信息和器件搜索，**没有放置 ST-LINK 器件、连线或 PCB 布线**。
 - 已关闭本次遗留的 CLI 隐藏 OFFLINE 会话 `d57dc8d8-2dbf-4525-8a7c-c266a132352d`。其他终端接手时重新查询会话，不复用旧 ID，不关闭用户窗口。
 
@@ -76,6 +76,37 @@ feiwon/
 
 ## 原有桥接能力与使用边界
 
+### 学习中心审查及桥接补强（2026-12-27）
+
+- 来源：<https://wiki.lceda.cn/zh-hans/design-production/>。抓取目录 150 个链接及 12 个站内关联页面，共 **162 个 URL**，全部 HTML 和页面脚本成功取得；页面资源中发现 927 个图片引用。另行视觉查看布局指导 9 张图、走线指导 12 张图；没有宣称其余图片和视频均完成内容验收。
+- `docs/learning-center-coverage.json` / `.md` 保存逐节来源、摘要指纹、适用类别和实现映射；`docs/engineering-rules.md` 说明约束、例值局限和人工审查边界。网站特定芯片/板型的阻抗、线宽、等长等值不作为通用硬规则。
+- `lib/pcb-rules.js`：可配置线宽、铜边距、孔径、孔环、矩形板边/禁布区，以及按网络约束层、线长与过孔数。两焊盘通道路由拒绝显式声明的差分、时钟、RF 等专用网络。未分类网络有提示，不从网名猜协议。
+- `pcb-route --dry-run` 修复器件移动副作用：路由 `layout` 只核对现有位置，调整须先用 `pcb-place`。漏选网络、跳过网络、空路由、错误焊盘层均不能静默通过；写入前拒绝已有线段/过孔/铺铜，防止重复叠加。
+- `lib/drc.js` 以官方 PCB 布尔模式 + 详细分组树双重验收，未知格式不算通过。原理图未知 DRC 格式同样失败。保存返回 false、保存异常和落盘异常向上层传递，批处理失败后停止后续阶段。
+- `lib/board-edge.js` 对常见焊盘外形/旋转计入边距，未知外形失败；只支持单个无圆角轴对齐矩形。铺铜检查真实填充子区域、拒绝重复追加，并执行 DRC。
+- `netlist.js --expect` 支持任意预期网络成员及 NC，不再只依赖 U1/U2 同号引脚示例。
+- `design-review.js --init --all-sections` 在桌面建立逐节审查模板；复核版本、证据、审查人、七个工程验收关口及七类交付文件摘要。用户提供的审查证据只做完整性检查；不自动验证器件功能、SI/PI、热、机械或生产文件内部内容，也不自动下单。
+- 默认临时代码、报告、截图、审查模板及测试工作目录均移到桌面 `easyeda-bridge-artifacts`，可用 `EASYEDA_BRIDGE_ARTIFACTS` 覆盖。此次资料及验证根目录为 **`C:\Users\whlhz\Desktop\easyeda-bridge-validation-20261227`**；不在仓库存放中间产物。
+
+验证记录：
+
+- `npm test`：36 项回归测试通过（离线创建 9、走线 8、工程约束 19）。包括 Node 26 权限模型下禁止网络与子进程的创建测试。
+- 本机官方 4.1.140 CLI 核实 DRC、保存、焊盘形状/旋转、铺铜填充和图层接口。特别注意 PCB `getCopperRegion()` 返回填充图元对象，须调用 `getState_PourFills()` 取得数组，不能把对象本身当成数组。
+- 桌面独立工程 `easyeda-bridge-validation-20261227/live-1798365986040` 通过官方格式检查及两轮 OFFLINE 保存、关闭、重开。第三次打开初始异步就绪不足，验证脚本增加轮询后继续成功；不能认为 `open` 返回即已就绪。
+- 实际写入一个双焊盘 GND 测试网络：**5 段倒角线、2 个过孔**，PCB DRC 通过；顶/底铺铜分别生成 9/1 个填充子区域，铺铜后 DRC 通过；包含独立圆焊盘的板边检查通过。加入故意短路后 DRC 失败（2 个分组），正确拒绝。
+- 测试专用 CLI 会话已关闭，未关闭其他用户会话；没有修改 feiwon。原文、抓取脚本、拼图和 `live-verification.json` 全部留在桌面验证目录。
+- 真实编辑器测试仅证明此双焊盘用例，不等于任意板或 ST-LINK 的验收；PCB 保存成功仍需在重要交付中核对磁盘及重开。
+
+### 新增 PCB 走线规范
+
+用户要求主走线横平竖直，不走直角或锐角。实现为水平/竖直主干 + 45° 倒角，相邻线段内角 135°。
+
+- `lib/route.js` 每网改为 5 段线 + 2 个过孔；`chamfer` 默认 20mil，空间不足即拒绝。异网检查支持 45° 段和铜边距。
+- `lib/route-style.js` 统一检查角度，过孔换层连接也不得出现直角/锐角；`pcb-route.js` 和 `lib/route-write.js` 双重写入门禁。生成结果不会被计划中的自带 tracks/vias 覆盖。
+- `plans/route.example.json` 增加倒角与间距，`npm run test:route` 提供几何和写入拒绝测试。
+- 没有修改 feiwon；新策略已在上述桌面独立测试工程执行布线/DRC。对已有布线的整改须另行执行，不由脚本静默处理。
+- 此规则仅针对 PCB 铜线，不改变原理图正交导线，也不改变板框。
+
 - 批量原理图放置、网络标签、正交线：`place.js` / `netflag.js` / `wire.js` / `apply-plan.js`。
 - 引脚几何连线、布局联动：`auto-connect.js` / `sch-layout.js`。
 - DRC、截图、网表独立比对：`drc.js` / `capture.js` / `netlist.js`。
@@ -100,7 +131,7 @@ feiwon/
 - 删除 `reports/` 旧测试报告、`screenshots/` 旧截图及空的 `designs/` 下载目录；验收结论已记入本文件和设计说明。
 - 仓库 `projects/` 已按用户此前要求删除。`projects/offline-demo` 不再存在；当前工作工程仅为桌面 `feiwon`。
 - 已删除本次在 `D:\WorkStation\JLC_Project` 创建的两个空白探测工程 `BridgeOfflineProbe-1798352646504`、`NativeTargetProbe`；保留 feiwon 和原有工程。
-- `tmp/`、`reports/`、`screenshots/`、`projects/` 均设为忽略目录，相关命令运行时按需重建。
+- 仓库中的旧 `tmp/`、`reports/`、`screenshots/`、`projects/` 仍保留忽略规则；当前命令默认产物已改为桌面目录，不再在仓库重建它们。
 - 保留源码、示例计划、模板、测试和必要设计文档。用户已要求将今天的更新同步到远程 `origin/main`；实际提交与同步状态以 `git log`、`git status` 和远程分支为准。
 
 ## 其他终端恢复提示

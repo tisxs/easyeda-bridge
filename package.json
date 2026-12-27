@@ -12,8 +12,12 @@
     "node": ">=18"
   },
   "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:engineering": "node --test test/engineering.test.js",
+    "review": "node design-review.js",
     "create-project": "node create-project.js",
     "test:project": "node --test test/project-create.test.js",
+    "test:route": "node --test test/route.test.js",
     "place": "node place.js",
     "netflag": "node netflag.js",
     "wire": "node wire.js",

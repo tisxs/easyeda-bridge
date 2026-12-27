@@ -1,6 +1,7 @@
 'use strict';
 const path = require('path');
 const CLI = require('./lib/cli');
+const { artifactDir } = require('./lib/artifacts');
 const { runCapture, writeBase64 } = require('./lib/tasks');
 
 const OPERATION = 'capture';
@@ -14,7 +15,7 @@ try {
   }
   const doc = args.doc === 'pcb' ? 'pcb' : 'sch';
   const pageIndex = args.page ? Math.max(0, Number(args.page) - 1) : 0;
-  const outDir = path.resolve(args.out || path.join(CLI.ROOT, 'screenshots'));
+  const outDir = path.resolve(args.out || artifactDir('screenshots'));
   const payload = CLI.withProject(args, (bin, session) =>
     runCapture(bin, session, { doc, pageIndex, timeout: Number(args.timeout) })
   );

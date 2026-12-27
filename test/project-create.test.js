@@ -8,10 +8,10 @@ const { createProject, loadTemplate } = require('../lib/project-create');
 const { validateBlankProject } = require('../lib/eprj3');
 
 const root = path.resolve(__dirname, '..');
-fs.mkdirSync(path.join(root, 'tmp'), { recursive: true });
-const sandbox = fs.mkdtempSync(path.join(root, 'tmp/project-test-'));
+const testRoot = require('../lib/artifacts').artifactDir('tests');
+const sandbox = fs.mkdtempSync(path.join(testRoot, 'project-test-'));
 test.after(() => {
-  assert.equal(path.dirname(sandbox), path.join(root, 'tmp'));
+  assert.equal(path.dirname(sandbox), testRoot);
   assert.ok(path.basename(sandbox).startsWith('project-test-'));
   fs.rmSync(sandbox, { recursive: true, force: true });
 });
@@ -116,7 +116,7 @@ test('concurrent creators cannot overwrite one another', async () => {
 
 test('creation succeeds with network and child processes denied by Node', { skip: Number(process.versions.node.split('.')[0]) < 26 }, () => {
   const out = path.join(sandbox, 'network-denied');
-  const r = spawnSync(process.execPath, ['--permission', `--allow-fs-read=${root}`, `--allow-fs-write=${sandbox}`,
+  const r = spawnSync(process.execPath, ['--permission', `--allow-fs-read=${root}`, `--allow-fs-read=${sandbox}`, `--allow-fs-write=${sandbox}`,
     'create-project.js', '--out', out], { cwd: root, encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr || r.stdout);
   assert.equal(JSON.parse(r.stdout).data.offline, true);

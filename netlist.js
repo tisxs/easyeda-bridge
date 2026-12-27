@@ -2,7 +2,8 @@
 const fs = require('fs');
 const path = require('path');
 const CLI = require('./lib/cli');
-const { simplify, statsOf, comparePair } = require('./lib/netlist');
+const { artifactDir } = require('./lib/artifacts');
+const { simplify, statsOf, comparePair, compareExpected } = require('./lib/netlist');
 const { timestamp } = require('./lib/tasks');
 
 const OPERATION = 'netlist';
@@ -29,7 +30,7 @@ try {
   const raw = JSON.parse(payload.text);
   const simplified = simplify(raw);
   const stats = statsOf(simplified);
-  const outDir = path.join(CLI.ROOT, 'reports');
+  const outDir = artifactDir('reports');
   fs.mkdirSync(outDir, { recursive: true });
   const stamp = timestamp();
   const rawFile = path.resolve(args.out || path.join(outDir, `netlist-${stamp}.json`));
@@ -38,7 +39,11 @@ try {
   fs.writeFileSync(simpleFile, `${JSON.stringify(simplified, null, 2)}\n`);
 
   const result = { rawFile, simpleFile, bytes: payload.size, stats, problems: [] };
-  if (args.pair) {
+  if (args.expect) {
+    const expected = JSON.parse(fs.readFileSync(path.resolve(args.expect), 'utf8'));
+    if (args.pair) throw new Error('--expect and --pair are mutually exclusive');
+    result.problems = compareExpected(simplified, expected.nets, expected.noConnect);
+  } else if (args.pair) {
     const [refA, refB] = String(args.pair).split(',').map((s) => s.trim());
     result.pair = { refA, refB };
     result.problems = comparePair(simplified, refA, refB);

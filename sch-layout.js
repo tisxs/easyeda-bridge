@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const CLI = require('./lib/cli');
+const { artifactDir } = require('./lib/artifacts');
 const schLayoutSnippet = require('./lib/sch-layout');
 const { runDrc, runCapture, writeReport, writeBase64 } = require('./lib/tasks');
 
@@ -26,7 +27,7 @@ try {
   if (!plan.dryRun && result.ok && !args['skip-drc']) report.drc = runDrc(bin, args.session, 180000);
   if (!plan.dryRun && result.ok && args.capture) {
     const shot = runCapture(bin, args.session, { doc: 'sch', pageIndex: 0, timeout: 120000 });
-    report.screenshot = writeBase64(path.join(CLI.ROOT, 'screenshots'), shot.name || 'sch-page-1', shot);
+    report.screenshot = writeBase64(artifactDir('screenshots'), shot.name || 'sch-page-1', shot);
   }
   report.ok = result.ok && (!report.drc || report.drc.passed);
   const file = writeReport(plan.dryRun ? 'sch-layout-dry-run' : 'sch-layout', report);

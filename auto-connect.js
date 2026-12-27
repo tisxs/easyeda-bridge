@@ -1,6 +1,7 @@
 'use strict';
 const path = require('path');
 const CLI = require('./lib/cli');
+const { artifactDir } = require('./lib/artifacts');
 const connectSnippet = require('./lib/connect');
 const { runDrc, runCapture, writeReport, writeBase64 } = require('./lib/tasks');
 
@@ -38,13 +39,13 @@ try {
   if (args.capture) {
     const shot = runCapture(bin, args.session, { doc: 'sch', pageIndex: 0, timeout: 120000 });
     report.screenshot = writeBase64(
-      path.join(CLI.ROOT, 'screenshots'),
+      artifactDir('screenshots'),
       shot.name || 'sch-page-1',
       shot
     );
   }
 
-  const failed = result.failed.length > 0 || (report.drc && !report.drc.passed);
+  const failed = result.ok !== true || result.saveError || result.persistError || result.failed.length > 0 || (report.drc && !report.drc.passed);
   report.ok = !failed;
   const file = writeReport('auto-connect', report);
   CLI.print(

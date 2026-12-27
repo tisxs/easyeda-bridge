@@ -1,6 +1,7 @@
 'use strict';
 const path = require('path');
 const CLI = require('./lib/cli');
+const { artifactDir } = require('./lib/artifacts');
 const snippets = require('./lib/snippets');
 const { loadPlan, chunkBySize } = require('./lib/plans');
 const { runDrc, runCapture, writeReport, writeBase64 } = require('./lib/tasks');
@@ -37,11 +38,17 @@ try {
         summary.items.push(...((res && res[phase.resultKey]) || []));
         summary.failed.push(...((res && res.failed) || []));
         if (res && res.saveError) summary.saveError = res.saveError;
+        if (res && res.persistError) summary.persistError = res.persistError;
+        if (!res || res.ok !== true || res.saveError || res.persistError) {
+          summary.failed.push({type:'BATCH_NOT_CONFIRMED',batch:summary.batches});
+          break;
+        }
       }
       summary.count = summary.items.length;
       report.phases[phase.key] = summary;
       report.batches += summary.batches;
       for (const failure of summary.failed) report.failures.push({ phase: phase.key, failure });
+      if (summary.failed.length) break;
     }
   });
 
@@ -56,7 +63,7 @@ try {
         const doc = args.capture === 'pcb' ? 'pcb' : 'sch';
         const payload = runCapture(bin, session, { doc, pageIndex: 0, timeout: 120000 });
         report.screenshot = writeBase64(
-          path.resolve(path.join(CLI.ROOT, 'screenshots')),
+          path.resolve(artifactDir('screenshots')),
           payload.name || (doc === 'pcb' ? 'pcb' : 'sch-page-1'),
           payload
         );

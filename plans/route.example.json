@@ -1,10 +1,14 @@
 {
+  "units": "mil",
   "layout": [
     { "designator": "U2", "x": 2000, "y": 1000, "rotation": 0 }
   ],
   "width": 10,
   "offset": 60,
   "pitch": 30,
+  "chamfer": 20,
+  "clearance": 6,
+  "rules": { "minWidth": 6, "minViaHole": 12, "minAnnularRing": 6, "edgeClearance": 10 },
   "topLayer": 1,
   "bottomLayer": 2,
   "viaHole": 12,

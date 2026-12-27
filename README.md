@@ -16,7 +16,22 @@ Agent 只提交 JSON 计划；会话开关、分批、超时、保存、DRC、�
 
 已确定方案：官方 **STLINK-V3MODS 模块底板**，SWD + SWO + 复位，USB-C 供电，目标板自行供电。官方引脚及封装资料尚未取得，离线模糊搜索未找到准确模块。详见 [SESSION_HANDOFF.md](SESSION_HANDOFF.md)，接手时重新读取实际工程和会话状态。
 
-仓库保留桥接源码、示例计划、运行必需的空白模板和测试。`tmp/`、`reports/`、`screenshots/`、`projects/` 为忽略的运行产物目录，已清理，命令会按需重建。示例计划来自历史双器件演示，不能直接应用到 feiwon。
+仓库只保留桥接源码、示例计划、文档、运行必需的空白模板和回归测试。临时代码、报告、截图和测试工程默认写入桌面 `easyeda-bridge-artifacts/`；可用 `EASYEDA_BRIDGE_ARTIFACTS` 指定其他桌面目录。示例计划来自历史双器件演示，不能直接应用到 feiwon。
+
+## 学习中心规范与审查
+
+依据用户指定的[电子硬件设计学习中心](https://wiki.lceda.cn/zh-hans/design-production/)，建立了 **162 个 URL 的逐节覆盖清单**（150 个目录链接及 12 个关联页面）。来源、实现映射和人工审查范围见 [覆盖清单](docs/learning-center-coverage.md)，配置与验收方法见 [工程规则说明](docs/engineering-rules.md)。不是所有内容都能由编辑器脚本自动验证；选型、SI/PI、热、机械和制造条件需要项目证据，教育管理小节只保留参考。
+
+```powershell
+npm test
+# 在桌面生成所有小节的审查模板，拒绝覆盖已有文件
+node design-review.js --init --all-sections
+node design-review.js --plan <审查文件.json>
+# 对任意电路检查预期网络和 NC 引脚
+node netlist.js --session <会话ID> --expect <连接意图.json>
+```
+
+审查模板记录版本、审阅人、证据和交付文件摘要；未完成的 ERC、网表、PCB DRC、关键电路、机械、DFM 或制造预览不能报通过。文件校验只证明完整性和摘要一致，不冒充生产文件内容或电路功能验收。
 
 ## 环境
 
@@ -145,16 +160,16 @@ node auto-connect.js --session <会话ID> --designator U1 --pins 4,8 --cleanup
 - 短桩缺省为 40mil；已有器件需要整体移动并保持电源/地上下对齐时，优先使用 `sch-layout.js`。
 - 网络名默认取引脚名，可用 `--net-map '{"4":"GND","8":"VCC"}'` 覆盖；`--pins` 限定只连部分引脚。
 - `--cleanup` 删除指定名称的旧网络符号（默认 VCC/GND）与全部旧导线，用于返工。
-- 结束后自动 `save` → 等落盘 → DRC → 可选截图，报告写入 `reports/`。
+- 结束后自动 `save` → 等落盘 → DRC → 可选截图，报告写入桌面产物目录的 `reports/`。
 
 ## 网表导出与独立连通性验证
 
 ```powershell
 node netlist.js --session <会话ID> --pair U1,U2
-node netlist.js --session <会话ID> --out reports\my-netlist.json
+node netlist.js --session <会话ID> --out 'C:\Users\whlhz\Desktop\my-netlist.json'
 ```
 
-- 调 `SCH_ManufactureData.getNetlistFile(name,'EasyEDA')` 导出原始网表到 `reports/netlist-<时间戳>.json`，同时写出简化版 `parts + nets`。
+- 调 `SCH_ManufactureData.getNetlistFile(name,'EasyEDA')` 导出原始网表到桌面产物目录的 `reports/netlist-<时间戳>.json`，同时写出简化版 `parts + nets`。
 - `--pair U1,U2` 做**独立于 DRC** 的逐脚断言：两器件引脚号集合一致、同号引脚同网、每个网络的成员恰好是预期的引脚对。
 - 不加 `--pair` 时报告未连接引脚；`stats` 始终给出器件数、引脚数、网络数与单端网络列表。
 - 失败类型：`PART_NOT_FOUND`、`MISSING_PIN`、`NET_MISMATCH`、`NET_MEMBERS`、`UNCONNECTED_PINS`，并以退出码 1 返回。
@@ -183,14 +198,16 @@ node pcb-route.js --session <会话ID> --plan plans\route.example.json --dry-run
 node pcb-route.js --session <会话ID> --plan plans\route.example.json --capture
 ```
 
-顺序固定为**先布局、再布线**：`plan.layout` 先调整器件位置，然后读取真实焊盘坐标，由 `lib/route.js` 生成走线几何，Node 侧自检无交叉后才写入。
+顺序固定为**先布局、再布线**：先用 `pcb-place.js` 完成器件摆放。路由计划的 `layout` 现在只核对实际位置，不再移动器件，避免 `--dry-run` 产生写入副作用。随后读取真实焊盘坐标，由 `lib/route.js` 生成走线几何，通过本地及编辑器双重检查后才写入。
 
-- 走线策略：同名焊盘对采用「顶层短竖线 → 过孔 → 底层水平线 → 过孔 → 顶层短竖线」，通道按 `offset + index*pitch` 等距排开，因此走线平行、无蛇形绕行、无跨网络交叉。
-- 参数：`width`（线宽 mil）、`offset`（首通道距焊盘排距离）、`pitch`（通道间距）、`topLayer`/`bottomLayer`、`viaHole`/`viaDiameter`。
+- PCB 走线规则：**主走线横平竖直，转弯使用 45° 倒角，不允许直角或锐角**。45° 指倒角线相对水平/竖直的方向，相邻线段的内夹角为 135°；原理图正交连线规则不变。
+- 走线策略：同名焊盘对采用「顶层竖直引出 → 45° 倒角 → 过孔 → 底层水平通道 → 过孔 → 45° 倒角 → 顶层竖直引入」。过孔处也检查方向变化，不能用换层掩盖直角。
+- 参数：`width`（线宽 mil）、`offset`（首通道距焊盘排距离）、`pitch`（通道间距）、`chamfer`（倒角 X/Y 投影长度，默认 20mil）、`clearance`（异网铜边距，默认 6mil）、`topLayer`/`bottomLayer`（仅顶底铜层）、`viaHole`/`viaDiameter`。`offset` 必须大于 `chamfer`，焊盘 X 间距须大于两倍 `chamfer`；空间不足时报错，不退回直角。数值为演示默认，不代表所有工艺的制造能力或载流保证。
 - `nets` 可限定只布部分网络；`--dry-run` 只输出规划与交叉检查。
-- 验证：`crossings` 为空才允许写入；写完跑 `pcb_Drc.check`，并可用焊盘+走线+过孔做 BFS 连通性复核。
+- 验证：`styleErrors`、`crossings`、`rules.errors` 为空且没有遗漏/跳过网络才允许写入。检查角度、交叉、线宽、过孔铜边距和孔环，可配置矩形板框、禁布区及网络长度/过孔数限制。写前拒绝已有线段/过孔/铺铜的 PCB，避免重复叠加；该通道策略不提供完整障碍物避让，焊盘及特殊铜图元仍需客户端 DRC。写后同时读取 DRC 分组树和布尔判定，错误、未知结果、保存失败均导致命令失败。
+- `netRules` 显式指定网络类别和约束；差分、时钟、RF 等专用网络拒绝套用通道路由。它不从网名推断协议，也不计算阻抗、回流完整性或载流能力。
 
-本例实测：U2 移至 `(2000,1000)` 与 U1 同向等距对齐，8 网络共 24 段走线、16 过孔，`crossings:[]`、`pcb_Drc` 返回空分组，8 个网络 BFS 连通性全部通过。
+新规则每个双焊盘网络生成 5 段线与 2 个过孔（8 网络共 40 段、16 过孔）。`npm run test:route` 验证倒角、连通端点、角度拒绝、斜线交叉和写入前门禁。历史 24 段走线的客户端验收属于旧策略；当前版本验证结果见 SESSION_HANDOFF，不自动修改已有工程。
 
 ## 铺铜与板边检查
 
@@ -200,9 +217,9 @@ node pcb-pour.js --session <会话ID> --plan plans\pour.example.json --capture
 ```
 
 - 板框从 `PCB_PrimitivePolyline`（层 11）读取，`getState_Polygon()` 返回对象而非字符串，形如 `{polygon:["R",0,3000,4000,3000,0,0]}`，即 `x∈[0,4000]`、`y∈[0,3000]`。
-- 板边检查覆盖走线端点、过孔（扣外径半径）、焊盘，报告最小距离与低于阈值的项；`--edge-limit` 默认 10mil。
-- 铺铜用 `pcb_MathPolygon.createPolygon(['R',x,y,w,h,0,0])` 造轮廓，`PCB_PrimitivePour.create(net,layer,polygon,'solid',...)` 后**必须调用实例的 `rebuildCopperRegion()`**，再用 `getCopperRegion()` 确认有填充。
-- 铺铜轮廓按板框内缩 100mil，避免间距规则把整片铜削掉；两层 GND 均 `filled:true`，铺铜后 `pcb_Drc.check` 仍为空。
+- 板边检查仅支持单个无圆角、轴对齐矩形，覆盖走线半线宽、过孔外径、常见焊盘外形和旋转；未知外形报未覆盖并失败，不能仅凭焊盘中心宣称通过。`--edge-limit` 默认 10mil。
+- 铺铜用 `pcb_MathPolygon.createPolygon(['R',x,y,w,h,0,0])` 造轮廓，创建后必须 `rebuildCopperRegion()`，再用 `getCopperRegion().getState_PourFills()` 确认填充区域非空；保存、重建失败或未知结果均失败。显式给出网络、矩形和顶底层，不重复追加已有铺铜。
+- 示例铺铜轮廓内缩 100mil，仅适用于示例板框；实际计划需匹配本板外形及工艺要求。铺铜后自动运行 PCB DRC；填充存在不证明无孤铜或网络全部连通。
 - 脚本只关闭自己打开的 CLI 会话，不会触碰你在 GUI 中打开的窗口。
 
 ## Agent 接入
